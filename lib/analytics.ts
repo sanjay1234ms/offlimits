@@ -1,4 +1,4 @@
-type Params = Record<string, string | number | boolean>;
+type Params = Record<string, unknown>;
 
 declare global {
   interface Window {

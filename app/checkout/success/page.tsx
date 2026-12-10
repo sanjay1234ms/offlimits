@@ -1,11 +1,16 @@
 "use client";
 
 import { Suspense, useEffect, useRef, useState } from "react";
+import { track } from "@/lib/analytics";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Check, Loader2, TriangleAlert } from "lucide-react";
 import { getDeviceId } from "@/lib/deviceId";
-import { activateVerifiedPass, type PartyPassRecord } from "@/lib/monetization";
+import {
+  activateVerifiedPass,
+  PARTY_PASS_PRICE_CENTS,
+  type PartyPassRecord,
+} from "@/lib/monetization";
 
 type State =
   | { kind: "verifying" }
@@ -70,6 +75,22 @@ function SuccessInner() {
             message: "The pass we got back was not valid. Contact support.",
           });
           return;
+        }
+
+        // GA4 purchase, deduped per checkout session across reloads.
+        try {
+          const key = `ol_purchase_tracked_${sessionId}`;
+          if (!localStorage.getItem(key)) {
+            localStorage.setItem(key, "1");
+            track("purchase", {
+              transaction_id: sessionId,
+              currency: "USD",
+              value: PARTY_PASS_PRICE_CENTS / 100,
+              items: [{ item_id: "party_pass_24h", item_name: "24-Hour Party Pass" }],
+            });
+          }
+        } catch {
+          /* storage blocked: skip rather than double count */
         }
 
         setState({
