@@ -299,6 +299,8 @@ export const LANDING_PAGES: Record<string, LandingPage> = {
     ],
     related: [
       { href: "/questions/dirty-truth-or-dare-questions", label: "Dirty truth or dare questions", emoji: "🔥" },
+      { href: "/questions/new-years-eve-truth-or-dare", label: "New Year's Eve truth or dare (18+)", emoji: "🎆" },
+      { href: "/questions/dirty-christmas-truth-or-dare", label: "Dirty Christmas truth or dare", emoji: "🎅" },
       { href: "/questions/dirty-would-you-rather-questions", label: "Dirty Would You Rather", emoji: "😳" },
       { href: "/questions/juicy-never-have-i-ever-questions", label: "Juicy Never Have I Ever", emoji: "🙈" },
       { href: "/questions/paranoia-questions", label: "Paranoia questions", emoji: "🤫" },

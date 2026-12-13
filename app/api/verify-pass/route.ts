@@ -1,6 +1,9 @@
 import { getStripe } from "@/lib/stripe";
 import { isValidDeviceId } from "@/lib/deviceId";
-import { PARTY_PASS_DURATION_MS } from "@/lib/monetization";
+import {
+  HOLIDAY_PASS_ENDS_AT,
+  PARTY_PASS_DURATION_MS,
+} from "@/lib/monetization";
 
 export const dynamic = "force-dynamic";
 
@@ -122,7 +125,12 @@ export async function POST(request: Request) {
   }
 
   const paidAtMs = (session.created ?? Math.floor(Date.now() / 1000)) * 1000;
-  const expiresAt = paidAtMs + PARTY_PASS_DURATION_MS;
+  const plan = session.metadata?.plan === "holiday" ? "holiday" : "party";
+  // Holiday Pass runs to a fixed date; never shorter than 24 hours.
+  const expiresAt =
+    plan === "holiday"
+      ? Math.max(HOLIDAY_PASS_ENDS_AT, paidAtMs + PARTY_PASS_DURATION_MS)
+      : paidAtMs + PARTY_PASS_DURATION_MS;
 
   if (Date.now() >= expiresAt) {
     return Response.json(
@@ -141,6 +149,7 @@ export async function POST(request: Request) {
       deviceId,
       code,
       source: "checkout" as const,
+      plan,
     },
   });
 }

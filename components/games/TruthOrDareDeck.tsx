@@ -20,7 +20,11 @@ import {
 } from "@/lib/intensity";
 import { sfx } from "@/lib/audio";
 import { haptic, HAPTIC } from "@/lib/haptics";
-import { persistAgeConfirmed, readAgeConfirmed } from "@/lib/monetization";
+import {
+  persistAgeConfirmed,
+  readAgeConfirmed,
+  readPreviewIds,
+} from "@/lib/monetization";
 import { groupSizeOptions, vibeOptions } from "@/data/filters";
 import type { GroupSize, Prompt, Vibe } from "@/types";
 import { PromptCard } from "../PromptCard";
@@ -192,7 +196,18 @@ export function TruthOrDareDeck({ initialAdult }: TruthOrDareDeckProps) {
           bag = adultBag.filter((c) => (c.intensity ?? 3) === top);
         }
       }
-      const picked = bag[Math.floor(Math.random() * bag.length)];
+      // Free preview deals a fixed order (already-seen cards first), so a
+      // refresh shows the same free cards instead of new ones.
+      let picked = bag[Math.floor(Math.random() * bag.length)];
+      if (trial) {
+        const seen = new Set(readPreviewIds());
+        const ordered = [...bag].sort((a, b) => {
+          const sa = seen.has(`tod-${a.id}`) ? 0 : 1;
+          const sb = seen.has(`tod-${b.id}`) ? 0 : 1;
+          return sa - sb || String(a.id).localeCompare(String(b.id));
+        });
+        picked = ordered[0];
+      }
 
       // 18+ card, unpaid: spend one shared preview slot, then hit the paywall.
       if (picked.isAdult && !unlocked && !consume(`tod-${picked.id}`)) {

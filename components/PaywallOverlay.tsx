@@ -1,15 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { KeyRound, Loader2, Lock, Zap } from "lucide-react";
+import { Gift, KeyRound, Loader2, Lock, Users, Zap } from "lucide-react";
 import { track } from "@/lib/analytics";
 import { getDeviceId, persistDeviceId } from "@/lib/deviceId";
 import {
+  HOLIDAY_PASS_PRICE,
+  holidayPassOnSale,
   isValidAccessCode,
-  PARTY_PASS_BLURB,
-  PARTY_PASS_LABEL,
-  PARTY_PASS_PRICE_CENTS,
+  passPriceCents,
   UNLOCK_18_PRICE,
+  type PassPlan,
 } from "@/lib/monetization";
 
 interface PaywallOverlayProps {
@@ -23,12 +24,14 @@ export function PaywallOverlay({ onUnlock }: PaywallOverlayProps) {
   const [showCode, setShowCode] = useState(false);
   const [code, setCode] = useState("");
   const [error, setError] = useState(false);
-  const [checkoutBusy, setCheckoutBusy] = useState(false);
+  const [checkoutBusy, setCheckoutBusy] = useState<PassPlan | null>(null);
+  const [showHoliday, setShowHoliday] = useState(false);
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
 
   // Funnel: how many players hit the paywall, then start checkout.
   useEffect(() => {
     track("paywall_view", { page: window.location.pathname });
+    setShowHoliday(holidayPassOnSale());
   }, []);
 
   function submitCode(event: React.FormEvent) {
@@ -42,20 +45,24 @@ export function PaywallOverlay({ onUnlock }: PaywallOverlayProps) {
     }
   }
 
-  async function startCheckout() {
-    setCheckoutBusy(true);
+  async function startCheckout(plan: PassPlan) {
+    setCheckoutBusy(plan);
     setCheckoutError(null);
     track("begin_checkout", {
       currency: "USD",
-      value: PARTY_PASS_PRICE_CENTS / 100,
-      items: [{ item_id: "party_pass_24h", item_name: "24-Hour Party Pass" }],
+      value: passPriceCents(plan) / 100,
+      items: [
+        plan === "holiday"
+          ? { item_id: "holiday_pass", item_name: "Holiday Pass" }
+          : { item_id: "party_pass_24h", item_name: "24-Hour Party Pass" },
+      ],
       page: window.location.pathname,
     });
     try {
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ deviceId: getDeviceId() }),
+        body: JSON.stringify({ deviceId: getDeviceId(), plan }),
       });
       const data = (await res.json()) as {
         url?: string;
@@ -75,7 +82,7 @@ export function PaywallOverlay({ onUnlock }: PaywallOverlayProps) {
     } catch {
       setCheckoutError("Could not reach checkout. Check your connection.");
     } finally {
-      setCheckoutBusy(false);
+      setCheckoutBusy(null);
     }
   }
 
@@ -89,25 +96,55 @@ export function PaywallOverlay({ onUnlock }: PaywallOverlayProps) {
         You&apos;ve reached the free preview
       </p>
 
-      <p className="text-balance text-base font-extrabold leading-snug text-foreground">
-        {PARTY_PASS_LABEL}
+      <p className="text-balance text-lg font-extrabold leading-snug text-foreground">
+        Keep the party going
       </p>
-      <p className="text-balance text-sm text-muted">{PARTY_PASS_BLURB}</p>
+      <ul className="flex flex-col gap-1 text-left text-sm text-muted">
+        <li className="flex items-center gap-2">
+          <Zap className="h-4 w-4 shrink-0 text-amber-300" aria-hidden />
+          375+ spicy cards: truth or dare, never have I ever, most likely to
+          and more
+        </li>
+        <li className="flex items-center gap-2">
+          <Users className="h-4 w-4 shrink-0 text-amber-300" aria-hidden />
+          One pass covers the whole group on this phone
+        </li>
+      </ul>
 
       <div className="mt-1 flex w-full max-w-xs flex-col gap-2.5">
         <button
           type="button"
-          onClick={startCheckout}
-          disabled={checkoutBusy}
+          onClick={() => startCheckout("party")}
+          disabled={checkoutBusy !== null}
           className="btn-primary w-full"
         >
-          {checkoutBusy ? (
+          {checkoutBusy === "party" ? (
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
           ) : (
             <Zap className="h-4 w-4" aria-hidden />
           )}
-          Get the 24-Hour Party Pass ({UNLOCK_18_PRICE})
+          Tonight: 24 hours for {UNLOCK_18_PRICE}
         </button>
+
+        {showHoliday ? (
+          <button
+            type="button"
+            onClick={() => startCheckout("holiday")}
+            disabled={checkoutBusy !== null}
+            className="btn-ghost w-full border border-amber-400/50"
+          >
+            {checkoutBusy === "holiday" ? (
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+            ) : (
+              <Gift className="h-4 w-4 text-amber-300" aria-hidden />
+            )}
+            Holiday Pass: every party until Jan 2 for {HOLIDAY_PASS_PRICE}
+          </button>
+        ) : null}
+
+        <p className="text-[0.7rem] font-semibold text-subtle">
+          Apple Pay, Google Pay or card. Secure checkout by Stripe.
+        </p>
 
         {checkoutError ? (
           <p className="text-xs font-semibold text-rose-400">{checkoutError}</p>
@@ -150,8 +187,7 @@ export function PaywallOverlay({ onUnlock }: PaywallOverlayProps) {
       </div>
 
       <p className="text-[0.7rem] text-subtle">
-        One pass unlocks 18+ everywhere for 24 hours. No second purchase, no
-        per-game passes.
+        One pass unlocks 18+ in every game. No account, no subscription.
       </p>
     </div>
   );
