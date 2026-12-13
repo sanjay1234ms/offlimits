@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Coffee, Heart, Loader2 } from "lucide-react";
+import { track } from "@/lib/analytics";
 import { TIP_TIERS } from "@/lib/monetization";
 import { Modal } from "./Modal";
 
@@ -23,6 +24,7 @@ export function TipJar() {
   async function startTip(id: string, amountCents: number) {
     setBusyId(id);
     setError(null);
+    track("tip_checkout", { currency: "USD", value: amountCents / 100, tier: id });
     try {
       const res = await fetch("/api/checkout/tip", {
         method: "POST",

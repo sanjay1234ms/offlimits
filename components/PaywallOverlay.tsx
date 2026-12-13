@@ -1,12 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { KeyRound, Loader2, Lock, Zap } from "lucide-react";
+import { track } from "@/lib/analytics";
 import { getDeviceId, persistDeviceId } from "@/lib/deviceId";
 import {
   isValidAccessCode,
   PARTY_PASS_BLURB,
   PARTY_PASS_LABEL,
+  PARTY_PASS_PRICE_CENTS,
   UNLOCK_18_PRICE,
 } from "@/lib/monetization";
 
@@ -24,10 +26,16 @@ export function PaywallOverlay({ onUnlock }: PaywallOverlayProps) {
   const [checkoutBusy, setCheckoutBusy] = useState(false);
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
 
+  // Funnel: how many players hit the paywall, then start checkout.
+  useEffect(() => {
+    track("paywall_view", { page: window.location.pathname });
+  }, []);
+
   function submitCode(event: React.FormEvent) {
     event.preventDefault();
     if (isValidAccessCode(code)) {
       setError(false);
+      track("access_code_unlock");
       onUnlock();
     } else {
       setError(true);
@@ -37,6 +45,12 @@ export function PaywallOverlay({ onUnlock }: PaywallOverlayProps) {
   async function startCheckout() {
     setCheckoutBusy(true);
     setCheckoutError(null);
+    track("begin_checkout", {
+      currency: "USD",
+      value: PARTY_PASS_PRICE_CENTS / 100,
+      items: [{ item_id: "party_pass_24h", item_name: "24-Hour Party Pass" }],
+      page: window.location.pathname,
+    });
     try {
       const res = await fetch("/api/checkout", {
         method: "POST",
