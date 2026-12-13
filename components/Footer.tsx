@@ -46,6 +46,7 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
     links: [
       { label: "Halloween Party Games", href: "/halloween-party-games" },
       { label: "Christmas Party Games", href: "/christmas-party-games" },
+      { label: "Christmas Most Likely To", href: "/questions/christmas-most-likely-to-questions" },
       { label: "Office Party Games", href: "/office-party-games" },
       { label: "Drinking Games", href: "/drinking-games" },
       { label: "Classroom Games", href: "/classroom-games" },

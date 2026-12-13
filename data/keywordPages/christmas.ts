@@ -87,9 +87,9 @@ export const CHRISTMAS_PAGES: KeywordPage[] = [
   },
   {
     path: "/questions/christmas-most-likely-to-questions",
-    title: "{n} Christmas Most Likely To Questions (Funny, Family & Office)",
+    title: "{n} Christmas Most Likely To Questions: Funny Christmas Edition",
     description:
-      "{n} Christmas most likely to questions for family dinners, kids, couples, office parties and friends. Point on three, then make them explain. Free to read or play.",
+      "{n} funny Christmas most likely to questions and Christmas superlatives for family, adults, couples and work parties. Point on three, make them explain. Free.",
     h1: "Christmas Most Likely To Questions",
     eyebrow: "🎅 Point on three",
     emojis: ["🎅", "👉", "🎄"],
@@ -97,7 +97,7 @@ export const CHRISTMAS_PAGES: KeywordPage[] = [
       "{n} festive Most Likely To questions. Read one out, count to three, and everyone points at the person who fits best. The most-pointed person has to explain themselves.",
     quickAnswer:
       "Good Christmas most likely to questions are festive and a little cheeky: \"Who is most likely to open a present early?\", \"Who is most likely to fall asleep before the movie ends?\" or \"Who is most likely to steal the best White Elephant gift?\" Read one out, count to three, and everyone points. Most fingers explains themselves.",
-    updated: "2026-11-25",
+    updated: "2026-12-13",
     sections: [
       {
         heading: "For the family",
@@ -227,6 +227,40 @@ export const CHRISTMAS_PAGES: KeywordPage[] = [
         ],
       },
       {
+        heading: "Funny Christmas most likely to questions for adults",
+        intro: "Cheeky but clean, for grown-up friends, work drinks and the after-dinner crowd.",
+        items: [
+          "Who is most likely to have one too many mulled wines at the work party?",
+          "Who is most likely to regift a present to the person who gave it to them?",
+          "Who is most likely to leave the office party without saying goodbye?",
+          "Who is most likely to text their ex \"Merry Christmas\" at midnight?",
+          "Who is most likely to hide from relatives in the kitchen?",
+          "Who is most likely to spend more on their own gift than on everyone else's?",
+          "Who is most likely to start a heated debate over a board game?",
+          "Who is most likely to sneak a kiss under the mistletoe?",
+          "Who is most likely to show up to Christmas dinner straight from a party?",
+          "Who is most likely to post 40 photos of their Christmas tree?",
+          "Who is most likely to make the eggnog way too strong?",
+          "Who is most likely to wear the same ugly sweater every year on purpose?",
+        ],
+      },
+      {
+        heading: "Christmas superlatives (award style)",
+        intro: "Hand these out like awards at the end of the night. Great for office parties and family group chats.",
+        items: [
+          "Most likely to win the ugly sweater contest",
+          "Most likely to be on the nice list (no matter what they did)",
+          "Most likely to eat all the chocolate from the advent calendar on day one",
+          "Most likely to still have their tree up in February",
+          "Most likely to give the most thoughtful gift",
+          "Most likely to wrap a present with newspaper and tape",
+          "Most likely to know every word to every carol",
+          "Most likely to fall asleep first on Christmas Eve",
+          "Most likely to turn the White Elephant exchange into a battle",
+          "Most likely to send the first \"Merry Christmas\" text in the group chat",
+        ],
+      },
+      {
         heading: "Wildcards",
         items: [
           "Who is most likely to be on Santa's naughty list?",
@@ -254,7 +288,10 @@ export const CHRISTMAS_PAGES: KeywordPage[] = [
     ],
     faq: [
       { q: "How do you play Christmas Most Likely To?", a: "Someone reads a question, everyone points at the person who fits best on three, and the most-pointed player explains their case." },
-      { q: "Are these questions clean?", a: "Yes. Every question here works for family gatherings, kids and office parties." },
+      { q: "Are these questions clean?", a: "Yes. Every question here works for family gatherings and office parties. The adults section is cheeky (mulled wine, mistletoe, exes) but not explicit; skip it with kids." },
+      { q: "What are funny Christmas most likely to questions for adults?", a: "Try \"Who is most likely to text their ex Merry Christmas at midnight?\", \"Who is most likely to regift a present to the person who gave it?\" or \"Who is most likely to make the eggnog way too strong?\" There's a full adults section above." },
+      { q: "What are Christmas superlatives?", a: "Award-style versions of most likely to, like \"Most likely to win the ugly sweater contest\" or \"Most likely to still have their tree up in February.\" Read them out at the end of a party, let everyone vote, and hand out the awards." },
+      { q: "What is the Christmas edition of most likely to?", a: "The same point-on-three game with festive questions: presents, Christmas dinner, movies, Secret Santa and family traditions. Every question on this page is the Christmas edition." },
       { q: "How many players do you need?", a: "At least three, and it gets funnier with more. It works for groups of up to 30." },
       { q: "What are funny Christmas most likely to questions?", a: "Try \"Who is most likely to put the turkey in the oven still frozen?\", \"Who is most likely to knock over the tree?\" or \"Who is most likely to argue with a cracker joke?\"" },
       { q: "Can we play Christmas most likely to on Zoom?", a: "Yes. Read the questions out on the call and everyone types a name in the chat on three, or use our free voting game so everyone votes on their own phone." },
