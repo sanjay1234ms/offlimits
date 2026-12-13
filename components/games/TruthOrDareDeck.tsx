@@ -305,8 +305,8 @@ export function TruthOrDareDeck({ initialAdult }: TruthOrDareDeckProps) {
 
   const counter = trial
     ? used === 0
-      ? `Preview: ${cap} free 18+ cards`
-      : `Preview: Card ${Math.min(used, cap)} of ${cap}`
+      ? `${cap} free 18+ cards`
+      : `Card ${Math.min(used, cap)} of ${cap} free`
     : roundIsFinite
       ? `Turn ${Math.min(turns, roundLength)} of ${roundLength}`
       : turns === 0
@@ -421,9 +421,14 @@ export function TruthOrDareDeck({ initialAdult }: TruthOrDareDeckProps) {
               Full 18+ deck unlocked
             </span>
           ) : (
-            <span className="rounded-full border border-red-500/40 bg-red-950/40 px-2.5 py-1 text-xs text-red-300">
-              Preview
-            </span>
+            <button
+              type="button"
+              onClick={openPaywall}
+              disabled={paywallOpen}
+              className="rounded-full border border-amber-400/50 bg-amber-500/10 px-2.5 py-1 text-xs text-amber-300 transition-colors hover:bg-amber-500/20"
+            >
+              Unlock all
+            </button>
           )
         ) : null}
       </div>
@@ -470,7 +475,13 @@ export function TruthOrDareDeck({ initialAdult }: TruthOrDareDeckProps) {
             )}
           </div>
         </SwipeCard>
-        {paywallOpen ? <PaywallOverlay onUnlock={unlock} /> : null}
+        {paywallOpen ? (
+          <PaywallOverlay
+            onUnlock={unlock}
+            onClose={used < cap ? closePaywall : undefined}
+            remaining={cap - used}
+          />
+        ) : null}
       </div>
       </DeckStage>
 

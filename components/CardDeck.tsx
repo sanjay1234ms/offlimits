@@ -335,7 +335,7 @@ export function AdultCardDeck({
 
   const counter = unlocked
     ? `Card ${safeIndex + 1} of ${fullDeck.length}`
-    : `Preview: Card ${Math.min(used, cap) || 1} of ${cap}`;
+    : `Card ${Math.min(used, cap) || 1} of ${cap} free`;
   const meta = gameTheme(gameId);
 
   return (
@@ -356,10 +356,15 @@ export function AdultCardDeck({
             Full 18+ deck unlocked
           </span>
         ) : (
-          <span className="inline-flex items-center gap-1 rounded-full border border-red-500/40 bg-red-950/40 px-2.5 py-1 text-xs font-bold text-red-300">
+          <button
+            type="button"
+            onClick={openPaywall}
+            disabled={paywallOpen}
+            className="inline-flex items-center gap-1 rounded-full border border-amber-400/50 bg-amber-500/10 px-2.5 py-1 text-xs font-bold text-amber-300 transition-colors hover:bg-amber-500/20"
+          >
             <Lock className="h-3 w-3" aria-hidden />
-            Preview
-          </span>
+            Unlock all
+          </button>
         )}
       </div>
 
@@ -393,7 +398,13 @@ export function AdultCardDeck({
             )}
           </div>
         </SwipeCard>
-        {paywallOpen ? <PaywallOverlay onUnlock={unlock} /> : null}
+        {paywallOpen ? (
+          <PaywallOverlay
+            onUnlock={unlock}
+            onClose={used < cap ? closePaywall : undefined}
+            remaining={cap - used}
+          />
+        ) : null}
       </div>
       </DeckStage>
 

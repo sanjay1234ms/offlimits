@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { AdultPriceNote } from "./AdultPriceNote";
 import { ArrowRight, Flame } from "lucide-react";
 import { track } from "@/lib/analytics";
 
@@ -29,7 +30,9 @@ export function AdultQuickStart() {
         <Flame className="h-5 w-5" aria-hidden />
         Start spicy truth or dare
       </Link>
-      <p className="mt-2 text-center text-xs text-muted">10 cards free, no signup. 18+ only.</p>
+      <div className="mt-2 flex justify-center text-center">
+        <AdultPriceNote />
+      </div>
       <p className="mt-4 text-sm font-extrabold uppercase tracking-[0.18em] text-rose-400">Or pick another game</p>
       <div className="mt-3 grid gap-3 sm:grid-cols-3">
         {STARTS.map((s) => (

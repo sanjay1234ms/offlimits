@@ -16,11 +16,16 @@ import {
 interface PaywallOverlayProps {
   /** Called when a valid access code is entered / checkout succeeds. */
   onUnlock: () => void;
+  /** Set when the player opened the paywall early, before the free cards ran
+   * out: shows a "keep playing free" way back to the deck. */
+  onClose?: () => void;
+  /** Free cards still left, for the "keep playing free" button. */
+  remaining?: number;
 }
 
 /** The standard 18+ paywall, shown once the free preview is spent, anywhere.
  * Sells the single site-wide 24-Hour Party Pass. */
-export function PaywallOverlay({ onUnlock }: PaywallOverlayProps) {
+export function PaywallOverlay({ onUnlock, onClose, remaining }: PaywallOverlayProps) {
   const [showCode, setShowCode] = useState(false);
   const [code, setCode] = useState("");
   const [error, setError] = useState(false);
@@ -30,8 +35,12 @@ export function PaywallOverlay({ onUnlock }: PaywallOverlayProps) {
 
   // Funnel: how many players hit the paywall, then start checkout.
   useEffect(() => {
-    track("paywall_view", { page: window.location.pathname });
+    track("paywall_view", {
+      page: window.location.pathname,
+      trigger: onClose ? "unlock_all" : "limit",
+    });
     setShowHoliday(holidayPassOnSale());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   function submitCode(event: React.FormEvent) {
@@ -93,7 +102,7 @@ export function PaywallOverlay({ onUnlock }: PaywallOverlayProps) {
       </span>
 
       <p className="text-[0.7rem] font-extrabold uppercase tracking-[0.25em] text-red-400">
-        You&apos;ve reached the free preview
+        {onClose ? "Unlock every card" : <>You&apos;ve reached the free preview</>}
       </p>
 
       <p className="text-balance text-lg font-extrabold leading-snug text-foreground">
@@ -189,6 +198,16 @@ export function PaywallOverlay({ onUnlock }: PaywallOverlayProps) {
       <p className="text-[0.7rem] text-subtle">
         One pass unlocks 18+ in every game. No account, no subscription.
       </p>
+
+      {onClose ? (
+        <button
+          type="button"
+          onClick={onClose}
+          className="text-xs font-bold text-muted underline underline-offset-4 hover:text-foreground"
+        >
+          Keep playing free{remaining ? ` (${remaining} left)` : ""}
+        </button>
+      ) : null}
     </div>
   );
 }

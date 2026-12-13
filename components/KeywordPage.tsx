@@ -9,6 +9,7 @@ import {
   type KeywordPage as Page,
 } from "@/data/keywordPages";
 import { QUESTION_LISTS } from "@/data/questionLists";
+import { AdultPriceNote } from "./AdultPriceNote";
 import { FREE_ADULT_LIMIT, UNLOCK_18_PRICE } from "@/lib/monetization";
 import { promptIntensity, spiciestFirst } from "@/lib/intensity";
 import { shareMetadata } from "@/lib/seo";
@@ -156,6 +157,11 @@ export function KeywordPageView({ page }: { page: Page }) {
             <Flame className="h-4 w-4" aria-hidden />
             Adults only (18+). Play only with people who are into it.
           </p>
+        ) : null}
+        {page.adult ? (
+          <div className="mt-3">
+            <AdultPriceNote />
+          </div>
         ) : null}
         {PlayButton ? <div className="mt-6 flex flex-col gap-3 pb-4 sm:flex-row">{PlayButton}</div> : null}
       </PageHero>
