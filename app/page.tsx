@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { ArrowRight, Dices, Flame } from "lucide-react";
+import { Dices, Flame } from "lucide-react";
 import { CATALOG } from "@/data/catalog";
 import { JsonLd } from "@/components/JsonLd";
 import {
@@ -18,7 +18,6 @@ import {
   Hero,
   OccasionStrip,
   RandomPickers,
-  ReadyMadeWheels,
   Reveal,
   SectionHeading,
   TwoWaysToPlay,
@@ -27,6 +26,7 @@ import { QuickRound, type QuickPrompt } from "@/components/QuickRound";
 import { ScrollWords } from "@/components/ScrollWords";
 import { RoomCard } from "@/components/RoomCard";
 import { DailyStrip } from "@/components/daily/DailyStrip";
+import { HolidayAdultDecks } from "@/components/HolidayAdultDecks";
 import gamesData from "@/data/games.json";
 
 /** Homepage shortcuts into the most searched question lists. */
@@ -177,6 +177,9 @@ export default function HomePage() {
           <div className="mt-8">
             <DailyStrip />
           </div>
+          <div className="mt-10">
+            <HolidayAdultDecks />
+          </div>
         </section>
 
         <div className="overflow-hidden py-4">
@@ -241,18 +244,6 @@ export default function HomePage() {
           <div className="pt-2">
             <ChristmasSection />
           </div>
-          <div className="mx-auto max-w-content px-4 pt-2 sm:px-6">
-            <Link
-              href="/18-plus-party-games"
-              className="group flex items-center justify-between gap-3 rounded-2xl border-2 border-red-500/40 bg-red-500/5 px-4 py-3 text-sm font-extrabold text-foreground transition-colors hover:bg-red-500/10 dark:bg-red-950/20 sm:px-5"
-            >
-              <span className="inline-flex items-center gap-2">
-                <Flame className="h-4 w-4 shrink-0 text-red-400" aria-hidden />
-                18+ holiday decks for NYE and Christmas parties
-              </span>
-              <ArrowRight className="h-4 w-4 shrink-0 text-red-400 transition-transform group-hover:translate-x-0.5" aria-hidden />
-            </Link>
-          </div>
         </Reveal>
 
         <Reveal>
@@ -274,10 +265,6 @@ export default function HomePage() {
 
         <Reveal>
           <RandomPickers />
-        </Reveal>
-
-        <Reveal>
-          <ReadyMadeWheels />
         </Reveal>
 
         <Reveal>

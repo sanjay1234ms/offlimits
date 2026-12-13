@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { Gift, KeyRound, Loader2, Lock, Users, Zap } from "lucide-react";
 import { track } from "@/lib/analytics";
 import { getDeviceId, persistDeviceId } from "@/lib/deviceId";
@@ -32,6 +33,15 @@ export function PaywallOverlay({ onUnlock, onClose, remaining }: PaywallOverlayP
   const [checkoutBusy, setCheckoutBusy] = useState<PassPlan | null>(null);
   const [showHoliday, setShowHoliday] = useState(false);
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
+  const [asSheet, setAsSheet] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 639px)");
+    const sync = () => setAsSheet(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
 
   // Funnel: how many players hit the paywall, then start checkout.
   useEffect(() => {
@@ -95,8 +105,14 @@ export function PaywallOverlay({ onUnlock, onClose, remaining }: PaywallOverlayP
     }
   }
 
-  return (
-    <div className="animate-pop-in absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 rounded-3xl border border-red-500/40 bg-background/90 p-6 text-center shadow-[inset_0_0_60px_-20px_rgba(239,68,68,0.4)] backdrop-blur-md">
+  const panel = (
+    <div
+      className={
+        asSheet
+          ? "animate-pop-in flex max-h-[92dvh] w-full flex-col items-center gap-3 overflow-y-auto rounded-t-3xl border border-red-500/40 bg-background p-6 pb-8 text-center shadow-[inset_0_0_60px_-20px_rgba(239,68,68,0.4)]"
+          : "animate-pop-in absolute inset-0 z-20 flex flex-col items-center gap-3 overflow-y-auto rounded-3xl border border-red-500/40 bg-background/90 p-6 text-center shadow-[inset_0_0_60px_-20px_rgba(239,68,68,0.4)] backdrop-blur-md [justify-content:safe_center]"
+      }
+    >
       <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-amber-400/50 bg-amber-500/15 shadow-[0_0_28px_rgba(251,191,36,0.4)]">
         <Zap className="h-5 w-5 text-amber-300" aria-hidden />
       </span>
@@ -209,5 +225,23 @@ export function PaywallOverlay({ onUnlock, onClose, remaining }: PaywallOverlayP
         </button>
       ) : null}
     </div>
+  );
+
+  if (!asSheet) return panel;
+  // On phones the deck area is too short for the whole offer, so show it as
+  // a bottom sheet over the page instead (portalled, so no ancestor
+  // transform can trap it).
+  return createPortal(
+    <div
+      className="fixed inset-0 z-[60] flex items-end bg-black/60 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      onClick={(event) => {
+        if (onClose && event.target === event.currentTarget) onClose();
+      }}
+    >
+      {panel}
+    </div>,
+    document.body,
   );
 }
