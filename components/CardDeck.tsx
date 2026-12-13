@@ -19,6 +19,7 @@ import { haptic, HAPTIC } from "@/lib/haptics";
 import type { AdultCard } from "@/data/adultDeck";
 import { PromptCard } from "./PromptCard";
 import { PaywallOverlay } from "./PaywallOverlay";
+import { FreeCardMeter } from "./FreeCardMeter";
 import { SwipeCard, type SwipeCardHandle } from "./SwipeCard";
 import { DeckStage } from "./DeckStage";
 import { CardExtras } from "./games/CardExtras";
@@ -340,7 +341,10 @@ export function AdultCardDeck({
 
   return (
     <div className="flex flex-col items-center gap-5">
-      <div className="flex w-full items-center justify-between gap-3 text-sm font-semibold">
+      {!unlocked ? (
+        <FreeCardMeter used={Math.min(used, cap)} cap={cap} onUnlock={openPaywall} disabled={paywallOpen} />
+      ) : null}
+      <div className={`${unlocked ? "flex" : "hidden"} w-full items-center justify-between gap-3 text-sm font-semibold`}>
         <span className="inline-flex items-center gap-2 text-red-400">
           <ProgressRing
             value={unlocked ? safeIndex + 1 : used}

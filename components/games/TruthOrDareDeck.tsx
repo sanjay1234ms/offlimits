@@ -31,6 +31,7 @@ import { PromptCard } from "../PromptCard";
 import { SwipeCard } from "../SwipeCard";
 import { DeckStage } from "../DeckStage";
 import { PaywallOverlay } from "../PaywallOverlay";
+import { FreeCardMeter } from "../FreeCardMeter";
 import { AgeGateModal } from "../AgeGateModal";
 import { IntensityDial } from "./IntensityDial";
 import { CardExtras } from "./CardExtras";
@@ -413,7 +414,10 @@ export function TruthOrDareDeck({ initialAdult }: TruthOrDareDeckProps) {
       </div>
 
       {/* Counter */}
-      <div className="flex w-full items-center justify-between text-sm font-bold">
+      {trial ? (
+        <FreeCardMeter used={Math.min(used, cap)} cap={cap} onUnlock={openPaywall} disabled={paywallOpen} />
+      ) : null}
+      <div className={`${trial ? "hidden" : "flex"} w-full items-center justify-between text-sm font-bold`}>
         <span className={trial ? "text-red-400" : theme.text}>{counter}</span>
         {adult18 ? (
           unlocked ? (
