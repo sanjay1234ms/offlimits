@@ -177,7 +177,7 @@ export default function HomePage() {
           <div className="mt-8">
             <DailyStrip />
           </div>
-          <div className="mt-10">
+          <div className="mt-6">
             <HolidayAdultDecks />
           </div>
         </section>
