@@ -20,13 +20,18 @@ import {
 } from "@/lib/intensity";
 import { sfx } from "@/lib/audio";
 import { haptic, HAPTIC } from "@/lib/haptics";
-import { persistAgeConfirmed, readAgeConfirmed } from "@/lib/monetization";
+import {
+  persistAgeConfirmed,
+  readAgeConfirmed,
+  readPreviewIds,
+} from "@/lib/monetization";
 import { groupSizeOptions, vibeOptions } from "@/data/filters";
 import type { GroupSize, Prompt, Vibe } from "@/types";
 import { PromptCard } from "../PromptCard";
 import { SwipeCard } from "../SwipeCard";
 import { DeckStage } from "../DeckStage";
 import { PaywallOverlay } from "../PaywallOverlay";
+import { FreeCardMeter } from "../FreeCardMeter";
 import { AgeGateModal } from "../AgeGateModal";
 import { IntensityDial } from "./IntensityDial";
 import { CardExtras } from "./CardExtras";
@@ -192,7 +197,18 @@ export function TruthOrDareDeck({ initialAdult }: TruthOrDareDeckProps) {
           bag = adultBag.filter((c) => (c.intensity ?? 3) === top);
         }
       }
-      const picked = bag[Math.floor(Math.random() * bag.length)];
+      // Free preview deals a fixed order (already-seen cards first), so a
+      // refresh shows the same free cards instead of new ones.
+      let picked = bag[Math.floor(Math.random() * bag.length)];
+      if (trial) {
+        const seen = new Set(readPreviewIds());
+        const ordered = [...bag].sort((a, b) => {
+          const sa = seen.has(`tod-${a.id}`) ? 0 : 1;
+          const sb = seen.has(`tod-${b.id}`) ? 0 : 1;
+          return sa - sb || String(a.id).localeCompare(String(b.id));
+        });
+        picked = ordered[0];
+      }
 
       // 18+ card, unpaid: spend one shared preview slot, then hit the paywall.
       if (picked.isAdult && !unlocked && !consume(`tod-${picked.id}`)) {
@@ -290,8 +306,8 @@ export function TruthOrDareDeck({ initialAdult }: TruthOrDareDeckProps) {
 
   const counter = trial
     ? used === 0
-      ? `Preview: ${cap} free 18+ cards`
-      : `Preview: Card ${Math.min(used, cap)} of ${cap}`
+      ? `${cap} free 18+ cards`
+      : `Card ${Math.min(used, cap)} of ${cap} free`
     : roundIsFinite
       ? `Turn ${Math.min(turns, roundLength)} of ${roundLength}`
       : turns === 0
@@ -398,7 +414,10 @@ export function TruthOrDareDeck({ initialAdult }: TruthOrDareDeckProps) {
       </div>
 
       {/* Counter */}
-      <div className="flex w-full items-center justify-between text-sm font-bold">
+      {trial ? (
+        <FreeCardMeter used={Math.min(used, cap)} cap={cap} onUnlock={openPaywall} disabled={paywallOpen} />
+      ) : null}
+      <div className={`${trial ? "hidden" : "flex"} w-full items-center justify-between text-sm font-bold`}>
         <span className={trial ? "text-red-400" : theme.text}>{counter}</span>
         {adult18 ? (
           unlocked ? (
@@ -406,9 +425,14 @@ export function TruthOrDareDeck({ initialAdult }: TruthOrDareDeckProps) {
               Full 18+ deck unlocked
             </span>
           ) : (
-            <span className="rounded-full border border-red-500/40 bg-red-950/40 px-2.5 py-1 text-xs text-red-300">
-              Preview
-            </span>
+            <button
+              type="button"
+              onClick={openPaywall}
+              disabled={paywallOpen}
+              className="rounded-full border border-amber-400/50 bg-amber-500/10 px-2.5 py-1 text-xs text-amber-300 transition-colors hover:bg-amber-500/20"
+            >
+              Unlock all
+            </button>
           )
         ) : null}
       </div>
@@ -455,7 +479,13 @@ export function TruthOrDareDeck({ initialAdult }: TruthOrDareDeckProps) {
             )}
           </div>
         </SwipeCard>
-        {paywallOpen ? <PaywallOverlay onUnlock={unlock} /> : null}
+        {paywallOpen ? (
+          <PaywallOverlay
+            onUnlock={unlock}
+            onClose={used < cap ? closePaywall : undefined}
+            remaining={cap - used}
+          />
+        ) : null}
       </div>
       </DeckStage>
 

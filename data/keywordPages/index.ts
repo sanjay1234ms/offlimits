@@ -2,6 +2,7 @@ import { CHRISTMAS_PAGES } from "./christmas";
 import { DIRTY_TRUTH_OR_DARE_PAGE } from "./dirtyTruthOrDare";
 import { GAME_PAGES } from "./games";
 import { GUIDE_PAGES } from "./guides";
+import { HOLIDAY_ADULT_PAGES } from "./holidayAdult";
 import { GIFT_PAGES } from "./gifts";
 import { MOST_LIKELY_PAGES } from "./mostLikely";
 import { MOST_LIKELY_PILLAR_PAGE } from "./mostLikelyPillar";
@@ -27,6 +28,7 @@ export const KEYWORD_PAGES: KeywordPage[] = [
   ...GAME_PAGES,
   ...GIFT_PAGES,
   ...CHRISTMAS_PAGES,
+  ...HOLIDAY_ADULT_PAGES,
   ...GUIDE_PAGES,
   ...SECRET_SANTA_PAGES,
 ];

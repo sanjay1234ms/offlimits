@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { AdultPriceNote } from "./AdultPriceNote";
+import { ArrowRight, Flame } from "lucide-react";
 import { track } from "@/lib/analytics";
 
 const STARTS = [
@@ -21,7 +22,18 @@ const LISTS = [
 export function AdultQuickStart() {
   return (
     <div className="rounded-3xl border-2 border-rose-500/40 bg-rose-500/[0.06] p-4 sm:p-5">
-      <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-rose-400">Start playing in one tap</p>
+      <Link
+        href="/play?game=truth_or_dare&adult=1"
+        onClick={() => track("adult_quick_start", { game: "hero_truth_or_dare" })}
+        className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-rose-500 bg-rose-500 px-5 py-4 text-lg font-extrabold text-white shadow-[0_0_32px_rgba(244,63,94,0.45)] transition-transform hover:-translate-y-0.5"
+      >
+        <Flame className="h-5 w-5" aria-hidden />
+        Start spicy truth or dare
+      </Link>
+      <div className="mt-2 flex justify-center text-center">
+        <AdultPriceNote />
+      </div>
+      <p className="mt-4 text-sm font-extrabold uppercase tracking-[0.18em] text-rose-400">Or pick another game</p>
       <div className="mt-3 grid gap-3 sm:grid-cols-3">
         {STARTS.map((s) => (
           <Link

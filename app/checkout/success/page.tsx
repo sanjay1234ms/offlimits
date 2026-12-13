@@ -8,7 +8,7 @@ import { Check, Loader2, TriangleAlert } from "lucide-react";
 import { getDeviceId } from "@/lib/deviceId";
 import {
   activateVerifiedPass,
-  PARTY_PASS_PRICE_CENTS,
+  passPriceCents,
   type PartyPassRecord,
 } from "@/lib/monetization";
 
@@ -82,11 +82,16 @@ function SuccessInner() {
           const key = `ol_purchase_tracked_${sessionId}`;
           if (!localStorage.getItem(key)) {
             localStorage.setItem(key, "1");
+            const plan = stored.plan === "holiday" ? "holiday" : "party";
             track("purchase", {
               transaction_id: sessionId,
               currency: "USD",
-              value: PARTY_PASS_PRICE_CENTS / 100,
-              items: [{ item_id: "party_pass_24h", item_name: "24-Hour Party Pass" }],
+              value: passPriceCents(plan) / 100,
+              items: [
+                plan === "holiday"
+                  ? { item_id: "holiday_pass", item_name: "Holiday Pass" }
+                  : { item_id: "party_pass_24h", item_name: "24-Hour Party Pass" },
+              ],
             });
           }
         } catch {
@@ -131,7 +136,7 @@ function SuccessInner() {
             <Check className="h-7 w-7" aria-hidden />
           </span>
           <h1 className="mt-5 text-2xl font-extrabold text-slate-900 dark:text-white">
-            Party Pass is live
+            Your pass is live
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
             Every 18+ deck, game, and tool is unlocked on this device until{" "}

@@ -9,7 +9,12 @@ import { IntensityDial } from "@/components/games/IntensityDial";
 import { AgeGateModal } from "@/components/AgeGateModal";
 import { PaywallOverlay } from "@/components/PaywallOverlay";
 import { useAdultPreview } from "@/hooks/useAdultPreview";
-import { persistAgeConfirmed, readAgeConfirmed } from "@/lib/monetization";
+import {
+  checkIs18PlusUnlocked,
+  persistAgeConfirmed,
+  readAgeConfirmed,
+  readPreviewIds,
+} from "@/lib/monetization";
 import { sfx } from "@/lib/audio";
 import { haptic, HAPTIC } from "@/lib/haptics";
 import { track } from "@/lib/analytics";
@@ -96,7 +101,7 @@ export function SpicyDeck({ title, cards, levels = DEFAULT_LEVELS, modes = ["tru
   const [blocked, setBlocked] = useState(false);
   const [done, setDone] = useState(0);
   const swipe = useRef<SwipeCardHandle>(null);
-  const { consume, paywallOpen, openPaywall, unlock, unlocked, remaining } = useAdultPreview();
+  const { consume, paywallOpen, openPaywall, closePaywall, unlock, unlocked, remaining } = useAdultPreview();
 
   // Only offer modes that actually have cards at this heat level.
   const available = useMemo(
@@ -112,11 +117,24 @@ export function SpicyDeck({ title, cards, levels = DEFAULT_LEVELS, modes = ["tru
     [cards, level, mode],
   );
 
-  // Fresh shuffle whenever the meter or mode changes.
+  // Fresh shuffle whenever the meter or mode changes. During the free 18+
+  // preview the order is fixed (already-seen cards first), so a refresh
+  // shows the same free cards instead of dealing new ones.
   useEffect(() => {
-    setOrder(shuffle(pool));
+    if (level >= 3 && !checkIs18PlusUnlocked()) {
+      const seen = new Set(readPreviewIds());
+      setOrder(
+        [...pool].sort((a, b) => {
+          const sa = seen.has(`${slug}:${a.id}`) ? 0 : 1;
+          const sb = seen.has(`${slug}:${b.id}`) ? 0 : 1;
+          return sa - sb || String(a.id).localeCompare(String(b.id));
+        }),
+      );
+    } else {
+      setOrder(shuffle(pool));
+    }
     setI(0);
-  }, [pool]);
+  }, [pool, level, slug]);
 
   const card = order.length ? order[i % order.length] : null;
   const adult = level >= 3;
@@ -254,9 +272,23 @@ export function SpicyDeck({ title, cards, levels = DEFAULT_LEVELS, modes = ["tru
           <span className="inline-flex items-center gap-1.5 rounded-full bg-black/25 px-3 py-1 backdrop-blur">
             {lv.emoji} {lv.label}
           </span>
-          <span className="rounded-full bg-black/25 px-3 py-1 backdrop-blur">
-            {adult && !unlocked ? `${remaining} free 18+ left` : `Card ${done + 1}`}
-          </span>
+          {adult && !unlocked ? (
+            <span className="inline-flex items-center gap-1.5">
+              <span className="rounded-full bg-black/25 px-3 py-1 backdrop-blur">
+                {remaining} free 18+ left
+              </span>
+              <button
+                type="button"
+                onClick={openPaywall}
+                disabled={paywallOpen}
+                className="rounded-full bg-amber-400/90 px-3 py-1 text-black transition-colors hover:bg-amber-300"
+              >
+                Unlock all
+              </button>
+            </span>
+          ) : (
+            <span className="rounded-full bg-black/25 px-3 py-1 backdrop-blur">Card {done + 1}</span>
+          )}
         </div>
         <div className="relative mx-auto w-[82%] max-w-md">
           {card ? (
@@ -299,7 +331,13 @@ export function SpicyDeck({ title, cards, levels = DEFAULT_LEVELS, modes = ["tru
               No cards for this combo. Try another type.
             </div>
           )}
-          {paywallOpen ? <PaywallOverlay onUnlock={unlock} /> : null}
+          {paywallOpen ? (
+            <PaywallOverlay
+              onUnlock={unlock}
+              onClose={remaining > 0 ? closePaywall : undefined}
+              remaining={remaining}
+            />
+          ) : null}
         </div>
 
         <div className="mt-8 flex items-center justify-center gap-3">

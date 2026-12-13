@@ -237,7 +237,7 @@ export const DIRTY_TRUTH_OR_DARE_PAGE: KeywordPage = {
     { q: "Can you play dirty truth or dare over text?", a: "Yes. Use the over-text truths and dares: take turns sending \"truth or dare?\" and answer with a message, a voice note or a photo." },
     { q: "Is there an app for dirty truth or dare?", a: "You don't need one. Our free web game deals truths and dares on one phone, and the 18+ deck adds even bolder cards after an age check." },
   ],
-  play: { href: "/play?category=18-plus&vibe=wild", label: "Play the 18+ deck" },
+  play: { href: "/play?game=truth_or_dare&adult=1", label: "Play dirty truth or dare" },
   related: [
     "/18-plus-party-games",
     "/questions/truth-or-dare-questions",

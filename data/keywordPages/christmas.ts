@@ -579,7 +579,7 @@ export const CHRISTMAS_PAGES: KeywordPage[] = [
       { q: "Are these games 18+?", a: "No. They are made for adults but kept clean enough for an office party. For spicy games, see the 18+ party games page." },
     ],
     play: { href: "/games/odd-one-out", label: "Play Odd One Out on one phone" },
-    related: ["/christmas-party-games", "/office-party-games", "/white-elephant/rules", "/questions/christmas-never-have-i-ever", "/questions/christmas-movie-trivia", "/secret-santa"],
+    related: ["/questions/dirty-christmas-truth-or-dare", "/christmas-party-games", "/office-party-games", "/white-elephant/rules", "/questions/christmas-never-have-i-ever", "/questions/christmas-movie-trivia", "/secret-santa"],
     group: "seasonal",
   },
 ];

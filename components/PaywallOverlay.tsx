@@ -1,34 +1,56 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { KeyRound, Loader2, Lock, Zap } from "lucide-react";
+import { createPortal } from "react-dom";
+import { Gift, KeyRound, Loader2, Lock, Users, Zap } from "lucide-react";
 import { track } from "@/lib/analytics";
 import { getDeviceId, persistDeviceId } from "@/lib/deviceId";
 import {
+  HOLIDAY_PASS_PRICE,
+  holidayPassOnSale,
   isValidAccessCode,
-  PARTY_PASS_BLURB,
-  PARTY_PASS_LABEL,
-  PARTY_PASS_PRICE_CENTS,
+  passPriceCents,
   UNLOCK_18_PRICE,
+  type PassPlan,
 } from "@/lib/monetization";
 
 interface PaywallOverlayProps {
   /** Called when a valid access code is entered / checkout succeeds. */
   onUnlock: () => void;
+  /** Set when the player opened the paywall early, before the free cards ran
+   * out: shows a "keep playing free" way back to the deck. */
+  onClose?: () => void;
+  /** Free cards still left, for the "keep playing free" button. */
+  remaining?: number;
 }
 
 /** The standard 18+ paywall, shown once the free preview is spent, anywhere.
  * Sells the single site-wide 24-Hour Party Pass. */
-export function PaywallOverlay({ onUnlock }: PaywallOverlayProps) {
+export function PaywallOverlay({ onUnlock, onClose, remaining }: PaywallOverlayProps) {
   const [showCode, setShowCode] = useState(false);
   const [code, setCode] = useState("");
   const [error, setError] = useState(false);
-  const [checkoutBusy, setCheckoutBusy] = useState(false);
+  const [checkoutBusy, setCheckoutBusy] = useState<PassPlan | null>(null);
+  const [showHoliday, setShowHoliday] = useState(false);
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
+  const [asSheet, setAsSheet] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 639px)");
+    const sync = () => setAsSheet(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
 
   // Funnel: how many players hit the paywall, then start checkout.
   useEffect(() => {
-    track("paywall_view", { page: window.location.pathname });
+    track("paywall_view", {
+      page: window.location.pathname,
+      trigger: onClose ? "unlock_all" : "limit",
+    });
+    setShowHoliday(holidayPassOnSale());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   function submitCode(event: React.FormEvent) {
@@ -42,20 +64,24 @@ export function PaywallOverlay({ onUnlock }: PaywallOverlayProps) {
     }
   }
 
-  async function startCheckout() {
-    setCheckoutBusy(true);
+  async function startCheckout(plan: PassPlan) {
+    setCheckoutBusy(plan);
     setCheckoutError(null);
     track("begin_checkout", {
       currency: "USD",
-      value: PARTY_PASS_PRICE_CENTS / 100,
-      items: [{ item_id: "party_pass_24h", item_name: "24-Hour Party Pass" }],
+      value: passPriceCents(plan) / 100,
+      items: [
+        plan === "holiday"
+          ? { item_id: "holiday_pass", item_name: "Holiday Pass" }
+          : { item_id: "party_pass_24h", item_name: "24-Hour Party Pass" },
+      ],
       page: window.location.pathname,
     });
     try {
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ deviceId: getDeviceId() }),
+        body: JSON.stringify({ deviceId: getDeviceId(), plan }),
       });
       const data = (await res.json()) as {
         url?: string;
@@ -75,39 +101,75 @@ export function PaywallOverlay({ onUnlock }: PaywallOverlayProps) {
     } catch {
       setCheckoutError("Could not reach checkout. Check your connection.");
     } finally {
-      setCheckoutBusy(false);
+      setCheckoutBusy(null);
     }
   }
 
-  return (
-    <div className="animate-pop-in absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 rounded-3xl border border-red-500/40 bg-background/90 p-6 text-center shadow-[inset_0_0_60px_-20px_rgba(239,68,68,0.4)] backdrop-blur-md">
+  const panel = (
+    <div
+      className={
+        asSheet
+          ? "animate-pop-in flex max-h-[92dvh] w-full flex-col items-center gap-3 overflow-y-auto rounded-t-3xl border border-red-500/40 bg-background p-6 pb-8 text-center shadow-[inset_0_0_60px_-20px_rgba(239,68,68,0.4)]"
+          : "animate-pop-in absolute inset-0 z-20 flex flex-col items-center gap-3 overflow-y-auto rounded-3xl border border-red-500/40 bg-background/90 p-6 text-center shadow-[inset_0_0_60px_-20px_rgba(239,68,68,0.4)] backdrop-blur-md [justify-content:safe_center]"
+      }
+    >
       <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-amber-400/50 bg-amber-500/15 shadow-[0_0_28px_rgba(251,191,36,0.4)]">
         <Zap className="h-5 w-5 text-amber-300" aria-hidden />
       </span>
 
       <p className="text-[0.7rem] font-extrabold uppercase tracking-[0.25em] text-red-400">
-        You&apos;ve reached the free preview
+        {onClose ? "Unlock every card" : <>You&apos;ve reached the free preview</>}
       </p>
 
-      <p className="text-balance text-base font-extrabold leading-snug text-foreground">
-        {PARTY_PASS_LABEL}
+      <p className="text-balance text-lg font-extrabold leading-snug text-foreground">
+        Keep the party going
       </p>
-      <p className="text-balance text-sm text-muted">{PARTY_PASS_BLURB}</p>
+      <ul className="flex flex-col gap-1 text-left text-sm text-muted">
+        <li className="flex items-center gap-2">
+          <Zap className="h-4 w-4 shrink-0 text-amber-300" aria-hidden />
+          375+ spicy cards: truth or dare, never have I ever, most likely to
+          and more
+        </li>
+        <li className="flex items-center gap-2">
+          <Users className="h-4 w-4 shrink-0 text-amber-300" aria-hidden />
+          One pass covers the whole group on this phone
+        </li>
+      </ul>
 
       <div className="mt-1 flex w-full max-w-xs flex-col gap-2.5">
         <button
           type="button"
-          onClick={startCheckout}
-          disabled={checkoutBusy}
+          onClick={() => startCheckout("party")}
+          disabled={checkoutBusy !== null}
           className="btn-primary w-full"
         >
-          {checkoutBusy ? (
+          {checkoutBusy === "party" ? (
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
           ) : (
             <Zap className="h-4 w-4" aria-hidden />
           )}
-          Get the 24-Hour Party Pass ({UNLOCK_18_PRICE})
+          Tonight: 24 hours for {UNLOCK_18_PRICE}
         </button>
+
+        {showHoliday ? (
+          <button
+            type="button"
+            onClick={() => startCheckout("holiday")}
+            disabled={checkoutBusy !== null}
+            className="btn-ghost w-full border border-amber-400/50"
+          >
+            {checkoutBusy === "holiday" ? (
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+            ) : (
+              <Gift className="h-4 w-4 text-amber-300" aria-hidden />
+            )}
+            Holiday Pass: every party until Jan 2 for {HOLIDAY_PASS_PRICE}
+          </button>
+        ) : null}
+
+        <p className="text-[0.7rem] font-semibold text-subtle">
+          Apple Pay, Google Pay or card. Secure checkout by Stripe.
+        </p>
 
         {checkoutError ? (
           <p className="text-xs font-semibold text-rose-400">{checkoutError}</p>
@@ -150,9 +212,36 @@ export function PaywallOverlay({ onUnlock }: PaywallOverlayProps) {
       </div>
 
       <p className="text-[0.7rem] text-subtle">
-        One pass unlocks 18+ everywhere for 24 hours. No second purchase, no
-        per-game passes.
+        One pass unlocks 18+ in every game. No account, no subscription.
       </p>
+
+      {onClose ? (
+        <button
+          type="button"
+          onClick={onClose}
+          className="text-xs font-bold text-muted underline underline-offset-4 hover:text-foreground"
+        >
+          Keep playing free{remaining ? ` (${remaining} left)` : ""}
+        </button>
+      ) : null}
     </div>
+  );
+
+  if (!asSheet) return panel;
+  // On phones the deck area is too short for the whole offer, so show it as
+  // a bottom sheet over the page instead (portalled, so no ancestor
+  // transform can trap it).
+  return createPortal(
+    <div
+      className="fixed inset-0 z-[60] flex items-end bg-black/60 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      onClick={(event) => {
+        if (onClose && event.target === event.currentTarget) onClose();
+      }}
+    >
+      {panel}
+    </div>,
+    document.body,
   );
 }

@@ -1,18 +1,24 @@
 import { getBaseUrl, getStripe } from "@/lib/stripe";
 import { isValidDeviceId } from "@/lib/deviceId";
 import {
+  HOLIDAY_PASS_BLURB,
+  HOLIDAY_PASS_LABEL,
+  HOLIDAY_PASS_PRICE_CENTS,
   PARTY_PASS_BLURB,
   PARTY_PASS_LABEL,
   PARTY_PASS_PRICE_CENTS,
+  holidayPassOnSale,
+  type PassPlan,
 } from "@/lib/monetization";
 
 export const dynamic = "force-dynamic";
 
 /**
  * POST /api/checkout
- * Body: `{ deviceId?: string }`
+ * Body: `{ deviceId?: string, plan?: "party" | "holiday" }`
  *
- * Creates a Stripe Checkout Session for the $3.00 24-Hour Party Pass. The
+ * Creates a Stripe Checkout Session for the $3.00 24-Hour Party Pass, or the
+ * $10 Holiday Pass while it is on sale. The
  * device id is stamped into the session metadata so /api/verify-pass can bind
  * the unlock to this browser. If the client did not send one, we mint it here
  * and return it for the client to persist.
@@ -45,6 +51,10 @@ export async function POST(request: Request) {
     );
   }
 
+  const rawPlan = (body as { plan?: unknown }).plan;
+  const plan: PassPlan =
+    rawPlan === "holiday" && holidayPassOnSale() ? "holiday" : "party";
+
   const deviceId = isValidDeviceId(rawDeviceId)
     ? rawDeviceId
     : crypto.randomUUID();
@@ -73,20 +83,24 @@ export async function POST(request: Request) {
           quantity: 1,
           price_data: {
             currency: "usd",
-            unit_amount: PARTY_PASS_PRICE_CENTS,
+            unit_amount:
+              plan === "holiday"
+                ? HOLIDAY_PASS_PRICE_CENTS
+                : PARTY_PASS_PRICE_CENTS,
             product_data: {
-              name: PARTY_PASS_LABEL,
-              description: PARTY_PASS_BLURB,
+              name: plan === "holiday" ? HOLIDAY_PASS_LABEL : PARTY_PASS_LABEL,
+              description:
+                plan === "holiday" ? HOLIDAY_PASS_BLURB : PARTY_PASS_BLURB,
             },
           },
         },
       ],
-      metadata: { deviceId },
+      metadata: { deviceId, plan },
       success_url: `${base}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${base}/?pass=cancelled`,
     });
 
-    return Response.json({ url: session.url, deviceId, id: session.id });
+    return Response.json({ url: session.url, deviceId, id: session.id, plan });
   } catch (err) {
     return Response.json(
       {

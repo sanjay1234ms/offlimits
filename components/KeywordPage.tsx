@@ -9,7 +9,8 @@ import {
   type KeywordPage as Page,
 } from "@/data/keywordPages";
 import { QUESTION_LISTS } from "@/data/questionLists";
-import { FREE_ADULT_LIMIT, PARTY_PASS_LABEL, UNLOCK_18_PRICE } from "@/lib/monetization";
+import { AdultPriceNote } from "./AdultPriceNote";
+import { FREE_ADULT_LIMIT, UNLOCK_18_PRICE } from "@/lib/monetization";
 import { promptIntensity, spiciestFirst } from "@/lib/intensity";
 import { shareMetadata } from "@/lib/seo";
 import { breadcrumbJsonLd, faqJsonLd, itemListJsonLd } from "@/lib/site";
@@ -89,7 +90,7 @@ function previewSections(page: Page): Page["sections"] {
     .filter((s) => s.items.length > 0);
 }
 
-function LockedRest({ count, free }: { count: number; free: number }) {
+function LockedRest({ count, free, href }: { count: number; free: number; href: string }) {
   return (
     <div id="locked" className="relative mt-4 scroll-mt-24 overflow-hidden rounded-2xl border-2 border-rose-500/50">
       <ol aria-hidden className="space-y-2 p-3 blur-[5px] select-none">
@@ -104,17 +105,20 @@ function LockedRest({ count, free }: { count: number; free: number }) {
         <span className="grid h-12 w-12 place-items-center rounded-full bg-rose-500/20">
           <Lock className="h-6 w-6 text-rose-400" aria-hidden />
         </span>
-        <p className="text-lg font-extrabold text-foreground">{count} more locked</p>
+        <p className="text-lg font-extrabold text-foreground">
+          Play the other {count} on your phone
+        </p>
         <p className="max-w-sm text-sm text-muted">
-          You&apos;ve seen the {free} free previews. The {PARTY_PASS_LABEL} unlocks
-          every 18+ deck and list for 24 hours, for {UNLOCK_18_PRICE}.
+          You&apos;ve read the {free} free ones. Pass one phone around and play
+          the rest tonight: {UNLOCK_18_PRICE} for 24 hours, one pass for the whole
+          group. Apple Pay, Google Pay or card.
         </p>
         <Link
-          href="/play?category=18-plus&vibe=wild"
+          href={href}
           className="inline-flex items-center gap-2 rounded-full border-2 border-rose-500 bg-rose-500 px-5 py-2.5 text-sm font-extrabold text-white shadow-[0_0_24px_rgba(244,63,94,0.45)] transition-transform hover:-translate-y-0.5"
         >
           <Flame className="h-4 w-4" aria-hidden />
-          Unlock all with the Party Pass
+          Play the other {count}, {UNLOCK_18_PRICE} for tonight
         </Link>
       </div>
     </div>
@@ -153,6 +157,11 @@ export function KeywordPageView({ page }: { page: Page }) {
             <Flame className="h-4 w-4" aria-hidden />
             Adults only (18+). Play only with people who are into it.
           </p>
+        ) : null}
+        {page.adult ? (
+          <div className="mt-3">
+            <AdultPriceNote />
+          </div>
         ) : null}
         {PlayButton ? <div className="mt-6 flex flex-col gap-3 pb-4 sm:flex-row">{PlayButton}</div> : null}
       </PageHero>
@@ -293,7 +302,7 @@ export function KeywordPageView({ page }: { page: Page }) {
             </ol>
           </div>
         ))}
-        {locked > 0 ? <LockedRest count={locked} free={shown} /> : null}
+        {locked > 0 ? <LockedRest count={locked} free={shown} href={page.play?.href ?? "/play?category=18-plus&vibe=wild"} /> : null}
         {PlayButton ? <div className="mt-8">{PlayButton}</div> : null}
       </section>
 

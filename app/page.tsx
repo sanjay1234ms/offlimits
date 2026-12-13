@@ -18,7 +18,6 @@ import {
   Hero,
   OccasionStrip,
   RandomPickers,
-  ReadyMadeWheels,
   Reveal,
   SectionHeading,
   TwoWaysToPlay,
@@ -27,6 +26,7 @@ import { QuickRound, type QuickPrompt } from "@/components/QuickRound";
 import { ScrollWords } from "@/components/ScrollWords";
 import { RoomCard } from "@/components/RoomCard";
 import { DailyStrip } from "@/components/daily/DailyStrip";
+import { HolidayAdultDecks } from "@/components/HolidayAdultDecks";
 import gamesData from "@/data/games.json";
 
 /** Homepage shortcuts into the most searched question lists. */
@@ -177,6 +177,9 @@ export default function HomePage() {
           <div className="mt-8">
             <DailyStrip />
           </div>
+          <div className="mt-6">
+            <HolidayAdultDecks />
+          </div>
         </section>
 
         <div className="overflow-hidden py-4">
@@ -262,10 +265,6 @@ export default function HomePage() {
 
         <Reveal>
           <RandomPickers />
-        </Reveal>
-
-        <Reveal>
-          <ReadyMadeWheels />
         </Reveal>
 
         <Reveal>

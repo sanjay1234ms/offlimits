@@ -505,7 +505,7 @@ export const SEASONAL_PAGES: KeywordPage[] = [
       { q: "How do you keep a New Year's Eve party fun until midnight?", a: "Mix quiet table games with louder group ones, and save a short countdown game for the last 30 minutes so energy peaks at midnight." },
     ],
     play: { href: "/wheel", label: "Spin the wheel to pick the next game" },
-    related: ["/questions/hot-seat-questions", "/questions/two-truths-and-a-lie-ideas", "/questions/paranoia-questions", "/drinking-games", "/party-games-for-large-groups"],
+    related: ["/questions/new-years-eve-truth-or-dare", "/questions/hot-seat-questions", "/questions/two-truths-and-a-lie-ideas", "/questions/paranoia-questions", "/drinking-games", "/party-games-for-large-groups"],
     group: "seasonal",
   },
 ];

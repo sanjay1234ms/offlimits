@@ -61,6 +61,27 @@ export const PARTY_PASS_BLURB =
   "Unlimited access to all 18+ decks, games, and tools for 24 hours.";
 export const PARTY_PASS_DURATION_MS = 24 * 60 * 60 * 1000;
 
+/** Holiday Pass: one purchase unlocks 18+ until the end of Jan 2 (Eastern).
+ * Offered next to the 24-hour pass only while it is still on sale. */
+export const HOLIDAY_PASS_PRICE_CENTS = 1000;
+export const HOLIDAY_PASS_PRICE = "$10";
+export const HOLIDAY_PASS_LABEL = "OffLimits Holiday Pass";
+export const HOLIDAY_PASS_BLURB =
+  "Every 18+ deck, game and tool unlocked until January 2.";
+/** 2027-01-02 23:59:59 America/Halifax-ish (Eastern), as UTC ms. */
+export const HOLIDAY_PASS_ENDS_AT = Date.UTC(2027, 0, 3, 4, 59, 59);
+/** Stop selling it once fewer than 2 days remain, so nobody pays $10 for a
+ * pass that is worth less than the 24-hour one. */
+export function holidayPassOnSale(now: number = Date.now()): boolean {
+  return now < HOLIDAY_PASS_ENDS_AT - 2 * 24 * 60 * 60 * 1000;
+}
+
+export type PassPlan = "party" | "holiday";
+
+export function passPriceCents(plan: PassPlan): number {
+  return plan === "holiday" ? HOLIDAY_PASS_PRICE_CENTS : PARTY_PASS_PRICE_CENTS;
+}
+
 /** Free teaser cards shown before the 18+ paywall. */
 export const FREE_ADULT_LIMIT = 10;
 
@@ -90,6 +111,8 @@ export interface PartyPassRecord {
   code?: string;
   /** How the pass was activated. */
   source?: "checkout" | "code" | "legacy";
+  /** Which pass was bought (checkout passes only). */
+  plan?: PassPlan;
 }
 
 /** Fired after any 18+ monetization write, so hook instances in the same tab
@@ -134,6 +157,7 @@ export function readPartyPass(): PartyPassRecord | null {
             deviceId: parsed.deviceId,
             code: parsed.code,
             source: parsed.source,
+            plan: parsed.plan,
           };
         }
         window.localStorage.removeItem(STORAGE_KEYS.partyPass);
@@ -207,6 +231,7 @@ export function activateVerifiedPass(
       typeof record.deviceId === "string" ? record.deviceId : getDeviceId(),
     code: typeof record.code === "string" ? record.code : undefined,
     source: "checkout",
+    plan: record.plan === "holiday" ? "holiday" : "party",
   };
 
   if (typeof window !== "undefined") {

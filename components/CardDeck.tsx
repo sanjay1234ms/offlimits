@@ -19,6 +19,7 @@ import { haptic, HAPTIC } from "@/lib/haptics";
 import type { AdultCard } from "@/data/adultDeck";
 import { PromptCard } from "./PromptCard";
 import { PaywallOverlay } from "./PaywallOverlay";
+import { FreeCardMeter } from "./FreeCardMeter";
 import { SwipeCard, type SwipeCardHandle } from "./SwipeCard";
 import { DeckStage } from "./DeckStage";
 import { CardExtras } from "./games/CardExtras";
@@ -335,12 +336,15 @@ export function AdultCardDeck({
 
   const counter = unlocked
     ? `Card ${safeIndex + 1} of ${fullDeck.length}`
-    : `Preview: Card ${Math.min(used, cap) || 1} of ${cap}`;
+    : `Card ${Math.min(used, cap) || 1} of ${cap} free`;
   const meta = gameTheme(gameId);
 
   return (
     <div className="flex flex-col items-center gap-5">
-      <div className="flex w-full items-center justify-between gap-3 text-sm font-semibold">
+      {!unlocked ? (
+        <FreeCardMeter used={Math.min(used, cap)} cap={cap} onUnlock={openPaywall} disabled={paywallOpen} />
+      ) : null}
+      <div className={`${unlocked ? "flex" : "hidden"} w-full items-center justify-between gap-3 text-sm font-semibold`}>
         <span className="inline-flex items-center gap-2 text-red-400">
           <ProgressRing
             value={unlocked ? safeIndex + 1 : used}
@@ -356,10 +360,15 @@ export function AdultCardDeck({
             Full 18+ deck unlocked
           </span>
         ) : (
-          <span className="inline-flex items-center gap-1 rounded-full border border-red-500/40 bg-red-950/40 px-2.5 py-1 text-xs font-bold text-red-300">
+          <button
+            type="button"
+            onClick={openPaywall}
+            disabled={paywallOpen}
+            className="inline-flex items-center gap-1 rounded-full border border-amber-400/50 bg-amber-500/10 px-2.5 py-1 text-xs font-bold text-amber-300 transition-colors hover:bg-amber-500/20"
+          >
             <Lock className="h-3 w-3" aria-hidden />
-            Preview
-          </span>
+            Unlock all
+          </button>
         )}
       </div>
 
@@ -393,7 +402,13 @@ export function AdultCardDeck({
             )}
           </div>
         </SwipeCard>
-        {paywallOpen ? <PaywallOverlay onUnlock={unlock} /> : null}
+        {paywallOpen ? (
+          <PaywallOverlay
+            onUnlock={unlock}
+            onClose={used < cap ? closePaywall : undefined}
+            remaining={cap - used}
+          />
+        ) : null}
       </div>
       </DeckStage>
 
