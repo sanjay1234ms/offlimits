@@ -13,7 +13,7 @@ import { AdultPriceNote } from "./AdultPriceNote";
 import { FREE_ADULT_LIMIT, UNLOCK_18_PRICE } from "@/lib/monetization";
 import { promptIntensity, spiciestFirst } from "@/lib/intensity";
 import { shareMetadata } from "@/lib/seo";
-import { breadcrumbJsonLd, faqJsonLd, itemListJsonLd } from "@/lib/site";
+import { absoluteUrl, breadcrumbJsonLd, faqJsonLd, itemListJsonLd } from "@/lib/site";
 import { JsonLd } from "./JsonLd";
 import { PageHero } from "./PageHero";
 import { RandomPick } from "./RandomPick";
@@ -61,14 +61,18 @@ function crumbs(page: Page) {
 /** A search-targeted list page: hero, interactive list (tap-to-reveal trivia
  * answers, random pick), how-to, tips, FAQ and related links. Everything is
  * server-rendered so search engines see the full content. */
-/** 18+ pages only ever send the free preview to the browser: the first
- * FREE_ADULT_LIMIT items. The rest stay on the server behind the Party Pass. */
+/** 18+ pages show the first FREE_ADULT_LIMIT items. The rest are in the HTML
+ * but blurred inside `.paywalled` blocks, declared to search engines with
+ * paywalled-content structured data (isAccessibleForFree: false), so Google
+ * can index the full list without it counting as cloaking. */
 function freeLimit(page: Page): number {
   if (page.freeItems === "all") return Number.POSITIVE_INFINITY;
   return page.freeItems ?? FREE_ADULT_LIMIT;
 }
 
-function previewSections(page: Page): Page["sections"] {
+type ShownSection = Page["sections"][number] & { locked?: number; lockedItems?: string[] };
+
+function previewSections(page: Page): ShownSection[] {
   if (page.freeItems === "all") return page.sections;
   // The free previews are the filthiest items on the page, not just the first
   // few (which are usually the mildest warm-ups).
@@ -82,12 +86,15 @@ function previewSections(page: Page): Page["sections"] {
       .slice(0, freeLimit(page))
       .map(({ si, ii }) => `${si}:${ii}`),
   );
-  return page.sections
-    .map((s, si) => ({
-      ...s,
-      items: s.items.filter((_, ii) => picked.has(`${si}:${ii}`)),
-    }))
-    .filter((s) => s.items.length > 0);
+  // Every section heading stays on the page (so readers and search engines
+  // see what the full list covers); only the free items are sent.
+  return page.sections.map((s, si) => {
+    const items = s.items.filter((_, ii) => picked.has(`${si}:${ii}`));
+    const lockedItems = s.items
+      .filter((_, ii) => !picked.has(`${si}:${ii}`))
+      .map((item) => (typeof item === "string" ? item : item.q));
+    return { ...s, items, locked: lockedItems.length, lockedItems };
+  });
 }
 
 function LockedRest({ count, free, href }: { count: number; free: number; href: string }) {
@@ -127,7 +134,8 @@ function LockedRest({ count, free, href }: { count: number; free: number; href: 
 
 export function KeywordPageView({ page }: { page: Page }) {
   const n = itemCount(page);
-  const sections = page.adult ? previewSections(page) : page.sections;
+  const sections: ShownSection[] = page.adult ? previewSections(page) : page.sections;
+  const lockedHref = page.play?.href ?? "/play?category=18-plus&vibe=wild";
   const shown = sections.reduce((k, s) => k + s.items.length, 0);
   const locked = n - shown;
   const allItems = sections.flatMap((s) => s.items);
@@ -147,6 +155,22 @@ export function KeywordPageView({ page }: { page: Page }) {
         data={[
           itemListJsonLd({ name: page.h1, path: page.path, items: allItems.map(itemText) }),
           faqJsonLd(page.faq),
+          ...(page.adult && locked > 0
+            ? [
+                {
+                  "@context": "https://schema.org",
+                  "@type": "WebPage",
+                  name: page.h1,
+                  url: absoluteUrl(page.path),
+                  isAccessibleForFree: false,
+                  hasPart: {
+                    "@type": "WebPageElement",
+                    isAccessibleForFree: false,
+                    cssSelector: ".paywalled",
+                  },
+                },
+              ]
+            : []),
           breadcrumbJsonLd(crumbs(page)),
         ]}
       />
@@ -269,6 +293,7 @@ export function KeywordPageView({ page }: { page: Page }) {
           <div key={section.heading} id={slugify(section.heading)} className="mt-8 scroll-mt-24">
             <SectionHeading title={section.heading} />
             {section.intro ? <p className="mt-2 text-sm text-muted">{section.intro}</p> : null}
+            {section.items.length ? (
             <ol className="mt-4 space-y-2">
               {section.items.map((item) => {
                 counter += 1;
@@ -300,9 +325,30 @@ export function KeywordPageView({ page }: { page: Page }) {
                 );
               })}
             </ol>
+            ) : null}
+            {section.locked ? (
+              <div className="relative mt-3 max-h-44 overflow-hidden rounded-2xl border border-dashed border-rose-500/40">
+                <ol className="paywalled pointer-events-none select-none space-y-2 p-3 blur-[6px]" aria-hidden>
+                  {section.lockedItems?.map((text) => (
+                    <li key={text} className="rounded-xl border border-border bg-surface/50 px-4 py-3 text-sm sm:text-base">
+                      {text}
+                    </li>
+                  ))}
+                </ol>
+                <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-b from-background/30 to-background/80">
+                  <Link
+                    href={lockedHref}
+                    className="inline-flex items-center gap-2 rounded-full border-2 border-rose-500 bg-background/90 px-4 py-2 text-sm font-extrabold text-foreground shadow-[0_0_20px_rgba(244,63,94,0.35)] transition-transform hover:-translate-y-0.5"
+                  >
+                    <Lock className="h-4 w-4 text-rose-400" aria-hidden />
+                    Unlock {section.locked} more
+                  </Link>
+                </div>
+              </div>
+            ) : null}
           </div>
         ))}
-        {locked > 0 ? <LockedRest count={locked} free={shown} href={page.play?.href ?? "/play?category=18-plus&vibe=wild"} /> : null}
+        {locked > 0 ? <LockedRest count={locked} free={shown} href={lockedHref} /> : null}
         {PlayButton ? <div className="mt-8">{PlayButton}</div> : null}
       </section>
 

@@ -113,6 +113,7 @@ export const LANDING_PAGES: Record<string, LandingPage> = {
       },
     ],
     related: [
+      { href: "/questions/christmas-most-likely-to-questions", label: "Christmas Most Likely To", emoji: "👉" },
       { href: "/questions/christmas-trivia-questions", label: "Christmas trivia with answers", emoji: "🧠" },
       { href: "/questions/christmas-would-you-rather-questions", label: "Christmas Would You Rather", emoji: "🎅" },
       { href: "/questions/christmas-never-have-i-ever", label: "Christmas Never Have I Ever", emoji: "🙈" },
@@ -208,6 +209,7 @@ export const LANDING_PAGES: Record<string, LandingPage> = {
       { q: "Do people need to sign up?", a: "No. There is no signup, no download and no cost." },
     ],
     related: [
+      { href: "/questions/christmas-most-likely-to-questions", label: "Christmas Most Likely To (office edition)", emoji: "🎅" },
       { href: "/mafia-game", label: "Mafia party game", emoji: "🕴️" },
       { href: "/most-likely-to-game", label: "Most Likely To voting game", emoji: "🗳️" },
       { href: "/baby-shower-games", label: "Baby shower games", emoji: "🍼" },
@@ -296,6 +298,9 @@ export const LANDING_PAGES: Record<string, LandingPage> = {
       { q: "Do I need to drink to play?", a: "No. Every game works without alcohol. The drinking twists are optional and only for people of legal drinking age." },
       { q: "Are the questions explicit?", a: "They're spicy and revealing rather than graphic: dating, crushes, exes, confessions and bold dares. Anyone can skip any card." },
       { q: "Can we play on one phone?", a: "Yes. Pass one phone around the circle, or open a party room so everyone plays on their own phone." },
+      { q: "What games are good for 18 year olds?", a: "For a group that just turned 18, start with games that don't need drinking: spicy truth or dare, Never Have I Ever, Most Likely To and Paranoia. They're the most fun with friends who know each other, and every one runs on a single phone." },
+      { q: "Can we play 18+ games online with friends?", a: "Yes. Open a party room and send the code: everyone joins on their own phone, wherever they are. On a video call, one person can share the screen and read the cards out." },
+      { q: "What are good 18+ games for New Year's Eve and Christmas parties?", a: "Our New Year's Eve truth or dare and dirty Christmas truth or dare lists are built for holiday parties: countdown truths, midnight dares and naughty-list questions. Both play free on one phone." },
     ],
     related: [
       { href: "/questions/dirty-truth-or-dare-questions", label: "Dirty truth or dare questions", emoji: "🔥" },

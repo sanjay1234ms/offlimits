@@ -11,10 +11,10 @@ export const DIRTY_TRUTH_OR_DARE_PAGE: KeywordPage = {
   eyebrow: "🔥 18+ only",
   emojis: ["🔥", "😏", "🍷"],
   intro:
-    "{n} dirty truth or dare questions for adults who know each other well, sorted from flirty to bold: truths about crushes, exes and your love life, party dares, couples-only dares and ones you can send over text. Spicy and revealing, never graphic, and anyone can skip.",
+    "{n} dirty truth or dare questions for adults who know each other well, sorted from flirty to bold: truths about crushes, exes and your love life, party dares, couples-only dares and ones you can send over text. Spicy and revealing, never graphic, and anyone can skip. Also known as spicy truth or dare, 18+ truth or dare or adult truth or dare.",
   quickAnswer:
     "The best dirty truth or dare questions are flirty and revealing rather than explicit: \"Who in this room would you most want to kiss?\", \"What's the boldest text you've ever sent?\" and dares like \"Read your last flirty text out loud.\" Start mild, agree the vibe first, and give everyone one free skip.",
-  updated: "2026-11-25",
+  updated: "2026-12-13",
   freeItems: 10,
   sections: [
     {
@@ -231,6 +231,9 @@ export const DIRTY_TRUTH_OR_DARE_PAGE: KeywordPage = {
   ],
   faq: [
     { q: "What are good dirty truth or dare questions?", a: "Flirty, revealing ones that don't need to be graphic: \"Who here would you most want to kiss?\", \"What's the boldest text you've ever sent?\" or \"Have you ever had a crush on a friend's partner?\" They get big reactions without making anyone uncomfortable." },
+    { q: "What are spicy truth or dare questions?", a: "Spicy truth or dare questions are the flirty, adults-only version of the game: truths about crushes, exes and your love life, and dares like reading your last flirty text out loud. Everything on this page is spicy but not explicit." },
+    { q: "What's the difference between dirty and normal truth or dare?", a: "Normal truth or dare is clean and works for any group. Dirty or 18+ truth or dare is for adults who know each other well: the truths are about dating and attraction, and the dares are bolder. Our clean list is at truth or dare questions." },
+    { q: "What are good spicy truth questions for adults?", a: "Try \"What's the boldest text you've ever sent?\", \"Who here would you most want to kiss?\" or \"What's your biggest turn-on in a person?\" Start with flirty truths, then move to the juicier love-life questions." },
     { q: "Who should play dirty truth or dare?", a: "Adults only. Everyone playing should be 18 or older, know each other, and want to play. Agree the vibe before the first question." },
     { q: "How do you keep dirty truth or dare fun, not awkward?", a: "Only play with people who all want to, start mild and escalate slowly, and respect every skip without commentary." },
     { q: "Can couples play dirty truth or dare?", a: "Yes. The couples sections are written for two people. They're flirty and honest, and a good way to learn something new about each other." },

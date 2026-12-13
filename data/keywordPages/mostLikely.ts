@@ -79,7 +79,7 @@ export const MOST_LIKELY_PAGES: KeywordPage[] = [
       { q: "How many people do you need?", a: "Three or more. It gets funnier the more people you have, and works great on a group video call." },
     ],
     play: VOTE_PLAY,
-    related: ["/questions/most-likely-to-questions-for-friends", "/questions/most-likely-to-questions-for-couples", "/questions/most-likely-to-questions-for-family", "/questions/dirty-most-likely-to-questions"],
+    related: ["/questions/most-likely-to-questions-for-friends", "/questions/most-likely-to-questions-for-couples", "/questions/most-likely-to-questions-for-family", "/questions/christmas-most-likely-to-questions", "/questions/dirty-most-likely-to-questions"],
     group: "questions",
   },
   {

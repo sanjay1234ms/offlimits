@@ -5,17 +5,17 @@ import type { KeywordPage } from "./types";
 export const TRUTH_OR_DARE_PAGES: KeywordPage[] = [
   {
     path: "/questions/truth-or-dare-questions",
-    title: "{n} Truth or Dare Questions: Funny, Juicy & for Adults",
+    title: "{n} Truth or Dare Questions (Clean, Funny & for Adults)",
     description:
-      "{n} truth or dare questions for friends, parties and adults: funny, embarrassing and deep truths, dares you can do anywhere, and truth or dare over text. Free.",
+      "{n} truth or dare questions: clean truths and dares for any group, funny and embarrassing truths, good dares you can do anywhere, adult and over-text versions. Free.",
     h1: "Truth or Dare Questions",
     eyebrow: "😈 The big list",
     emojis: ["😈", "🙈", "🔥"],
     intro:
-      "{n} truth or dare questions, sorted so you can find the right one fast: funny truths, truths for friends, embarrassing and deep truths, dares you can do anywhere, and versions for playing over text. Every one is fun without being mean.",
+      "{n} truth or dare questions, sorted so you can find the right one fast: funny truths, truths for friends, embarrassing and deep truths, dares you can do anywhere, and versions for playing over text. Every one is fun without being mean. Some people call it truth and dare, or do or dare: same game, same questions.",
     quickAnswer:
       "Good truth or dare questions are personal but not cruel: funny truths like \"What's the most embarrassing song on your playlist?\", juicier ones like \"Who was your first crush?\" and harmless dares like \"Talk in an accent until your next turn.\" Pick the section that matches your group, and give everyone one free skip.",
-    updated: "2026-11-25",
+    updated: "2026-12-13",
     sections: [
       {
         heading: "Funny truth questions",
@@ -100,6 +100,32 @@ export const TRUTH_OR_DARE_PAGES: KeywordPage[] = [
           "Have you ever gotten lost somewhere you've been many times?",
           "What's the most embarrassing reason you've been late?",
           "Have you ever pretended to know a famous person or song to fit in?",
+        ],
+      },
+      {
+        heading: "Clean truth or dare questions (any group)",
+        intro: "Safe for family nights, classrooms, work socials and mixed groups. Nobody has to share anything private.",
+        items: [
+          "Truth: What's a food you secretly can't stand?",
+          "Truth: What's the last show you binge-watched?",
+          "Truth: If you could swap lives with anyone here for a day, who would it be?",
+          "Truth: What's the most childish thing you still do?",
+          "Truth: What's a skill you pretend to have but don't?",
+          "Truth: Which app would you delete last?",
+          "Truth: What's your go-to karaoke song?",
+          "Truth: What's the best gift you've ever received?",
+          "Truth: What were you famous for in school?",
+          "Truth: What's a rule you always break?",
+          "Dare: Do your best impression of someone in the room until they guess who it is.",
+          "Dare: Speak only in questions until your next turn.",
+          "Dare: Balance a spoon on your nose for 10 seconds.",
+          "Dare: Sing the alphabet backwards.",
+          "Dare: Let the group pick a new ringtone for you for the rest of the day.",
+          "Dare: Do 10 jumping jacks while saying a tongue twister.",
+          "Dare: Invent a dance move and teach it to everyone.",
+          "Dare: Narrate the next minute of the game like a nature documentary.",
+          "Dare: Hold a plank until it's your turn again, or for 30 seconds.",
+          "Dare: Say something nice about every player in one breath.",
         ],
       },
       {
@@ -274,6 +300,10 @@ export const TRUTH_OR_DARE_PAGES: KeywordPage[] = [
       { title: "Go spicier with adults", body: "The adults sections are revealing but clean. For adults who all want more, switch to our dirty truth or dare list or the 18+ deck. Agree the vibe first." },
     ],
     faq: [
+      { q: "Is truth or dare the same as truth and dare?", a: "Yes. Truth or dare, truth and dare, and do or dare are names for the same game: pick truth and answer honestly, or pick dare and do a challenge. Every question here works whichever name your group uses." },
+      { q: "What are clean truth or dare questions?", a: "Questions nobody minds answering in front of family or coworkers, like \"What's a food you secretly can't stand?\" and dares like \"Speak only in questions until your next turn.\" The clean section above is safe for any group." },
+      { q: "What are good dare questions?", a: "Dares that are quick, funny and need no props: talk in an accent, narrate the game like a nature documentary, or let the group pick your ringtone. Avoid anything that costs money, breaks things or embarrasses someone outside the room." },
+      { q: "How many truth or dare questions are on this page?", a: "More than 200, sorted into clean, funny, friends, embarrassing, deep, over-text and adult sections. Use the random pick button to land on one at random." },
       { q: "What are good truth or dare questions?", a: "Funny truths like \"what's the most embarrassing song on your playlist?\" and harmless dares like talking in an accent work for almost any group. Save deep truths for close friends." },
       { q: "How do you play truth or dare?", a: "Players take turns choosing truth or dare. Pick truth and you answer a question honestly; pick dare and you complete a challenge. Agree on one free skip each before you start." },
       { q: "How do you play truth or dare over text?", a: "Take turns sending \"truth or dare?\" and pick a question or dare from the over-text sections. Photo and voice-note dares work best over chat or video calls." },
