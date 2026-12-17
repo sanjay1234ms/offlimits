@@ -13,6 +13,8 @@ export interface WheelPage {
   options: string[];
   howTo: string[];
   faq: { q: string; a: string }[];
+  /** Optional extra content sections under the how-to (lists or a paragraph). */
+  sections?: { heading: string; intro?: string; items?: string[] }[];
 }
 
 const opts = (key: string) => WHEEL_PRESETS[key]?.options ?? [];
@@ -20,12 +22,12 @@ const opts = (key: string) => WHEEL_PRESETS[key]?.options ?? [];
 export const WHEEL_PAGES: WheelPage[] = [
   {
     slug: "yes-or-no",
-    title: "Yes or No Wheel: Spin for a Random Answer",
+    title: "Yes or No Wheel: Spin the Wheel for a Random Yes or No Answer",
     description:
-      "Free yes or no wheel. Ask a question, spin, and let the wheel decide. Fair 50/50 odds, works on any phone or laptop, no download. Add Maybe if you dare.",
+      "Free yes or no wheel: ask any question, spin, get a random yes or no. Fair 50/50 odds, add Maybe for a yes no maybe wheel. Works on any phone, no download.",
     h1: "Yes or No Wheel",
     emojis: ["✅", "❌", "🎡"],
-    blurb: "Ask your question out loud, spin, and the wheel answers yes or no. Stuck between two choices? Let it decide.",
+    blurb: "Ask your question out loud, spin, and the wheel answers yes or no. A free yes or no picker for quick decisions, party games and settling arguments. Stuck between two choices? Let it decide.",
     options: opts("yes-or-no"),
     howTo: [
       "Think of a yes-or-no question.",
@@ -36,6 +38,39 @@ export const WHEEL_PAGES: WheelPage[] = [
       { q: "Is the yes or no wheel random?", a: "Yes. Every spin picks a slice at random, so Yes and No each have a 50% chance." },
       { q: "Can I add more answers?", a: "Yes. Add slices like Maybe or Ask again, or remove one, and the odds update automatically." },
       { q: "What can I use it for?", a: "Quick decisions, party dares, classroom games or settling an argument when nobody wants to choose." },
+      { q: "How do I make a yes no maybe wheel?", a: "Type Maybe into the options box and press Add. The wheel splits into three equal slices, so each answer has a one in three chance." },
+      { q: "Is a yes or no wheel the same as flipping a coin?", a: "It's the same 50/50 odds, but you can see it spin, share the result with the room, and add extra answers like Maybe or Ask again." },
+      { q: "Can I make yes more likely than no?", a: "Yes. Add a second Yes slice. With two Yes slices and one No, Yes comes up two times out of three." },
+      { q: "Do I need to download anything?", a: "No. The yes or no wheel runs in your browser on any phone, tablet or laptop, with no app and no sign-up." },
+    ],
+    sections: [
+      {
+        heading: "Fun yes or no questions to ask the wheel",
+        intro: "Playing with friends? Take turns asking the wheel one of these and do whatever it says.",
+        items: [
+          "Should I text them first?",
+          "Should we order pizza tonight?",
+          "Should I wear the red outfit?",
+          "Should we watch a scary movie?",
+          "Do I get the last slice?",
+          "Should I dye my hair?",
+          "Should we go out or stay in?",
+          "Do I have to do the dishes tonight?",
+          "Should I buy it?",
+          "Should we play one more round?",
+          "Should I post that photo?",
+          "Is it a good day to start a new habit?",
+        ],
+      },
+      {
+        heading: "Yes or no wheel games for groups",
+        items: [
+          "Dare or no dare: the wheel decides whether each player has to do their dare.",
+          "Mystery yes or no: one person thinks of a secret question, spins, and the group guesses what was asked.",
+          "Decision duel: two friends argue, the wheel settles it. Best of three.",
+          "Classroom vote: ask the wheel a fun question and let students predict the answer before you spin.",
+        ],
+      },
     ],
   },
   {

@@ -76,6 +76,26 @@ export default function WheelPresetPage({ params }: Props) {
               ))}
             </ol>
           </div>
+          {page.sections?.map((section) => (
+            <div key={section.heading}>
+              <h2 className="text-lg font-extrabold tracking-tight text-foreground sm:text-xl">
+                {section.heading}
+              </h2>
+              {section.intro ? <p className="mt-2 text-sm text-muted">{section.intro}</p> : null}
+              {section.items?.length ? (
+                <ul className="mt-3 space-y-2">
+                  {section.items.map((item) => (
+                    <li
+                      key={item}
+                      className="rounded-xl border border-border bg-surface/60 px-4 py-2.5 text-sm text-foreground/90"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </div>
+          ))}
           <div>
             <h2 className="text-lg font-extrabold tracking-tight text-foreground sm:text-xl">FAQ</h2>
             <div className="mt-3 space-y-2">
