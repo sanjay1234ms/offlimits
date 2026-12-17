@@ -12,9 +12,9 @@ interface WheelPageProps {
   searchParams?: { preset?: string };
 }
 
-const TITLE = "Spin the Wheel: Free Random Picker Wheel";
+const TITLE = "Spin the Wheel: Free Wheel Spinner & Random Name Picker";
 const DESCRIPTION =
-  "Free spin the wheel picker: type in names or options, spin, and let it pick a random winner. Decide who goes first, what to eat or who buys the next round.";
+  "Spin the wheel: a free wheel spinner and random name picker. Type in names or options, spin, and let the picker wheel choose. No sign-up, works on any phone.";
 
 export const metadata: Metadata = {
   title: TITLE,
