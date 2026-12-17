@@ -195,8 +195,10 @@ export function SpinWheel({ initialOptions, initialTitle }: SpinWheelProps = {})
                     const largeArc = seg > 180 ? 1 : 0;
                     const mid = a0 + seg / 2;
                     const label = polar(mid, RADIUS * 0.6);
+                    // Labels run along the slice's radius. On the left half
+                    // of the wheel that would read upside down, so flip them.
                     let rot = mid - 90;
-                    if (mid > 90 && mid < 270) rot += 180;
+                    if (mid > 180) rot -= 180;
                     const text =
                       entry.length > 14 ? `${entry.slice(0, 13)}…` : entry;
                     return (
