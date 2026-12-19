@@ -132,7 +132,7 @@ function LockedRest({ count, free, href }: { count: number; free: number; href: 
   );
 }
 
-export function KeywordPageView({ page }: { page: Page }) {
+export function KeywordPageView({ page, tool }: { page: Page; tool?: React.ReactNode }) {
   const n = itemCount(page);
   const sections: ShownSection[] = page.adult ? previewSections(page) : page.sections;
   const lockedHref = page.play?.href ?? "/play?category=18-plus&vibe=wild";
@@ -141,6 +141,9 @@ export function KeywordPageView({ page }: { page: Page }) {
   const allItems = sections.flatMap((s) => s.items);
   const isTrivia = allItems.some((i) => typeof i !== "string");
   let counter = 0;
+  // 18+ pages: the free questions go in one block right under the hero, so
+  // they are readable on the first screen instead of two screens down.
+  const freeTop = page.adult && locked > 0 ? sections.flatMap((s) => s.items).map(itemText) : [];
 
   const PlayButton = page.play ? (
     <Link href={page.play.href} className="btn-primary w-full sm:w-auto">
@@ -175,7 +178,9 @@ export function KeywordPageView({ page }: { page: Page }) {
         ]}
       />
       <PageHero title={page.h1} eyebrow={page.eyebrow} emojis={page.emojis} width="max-w-2xl">
-        <p className="mt-4 text-pretty text-base text-muted sm:text-lg">{fillN(page.intro, page)}</p>
+        {freeTop.length ? null : (
+          <p className="mt-4 text-pretty text-base text-muted sm:text-lg">{fillN(page.intro, page)}</p>
+        )}
         {page.adult ? (
           <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-rose-500/50 bg-rose-500/10 px-3 py-1 text-sm font-bold text-rose-400">
             <Flame className="h-4 w-4" aria-hidden />
@@ -187,8 +192,45 @@ export function KeywordPageView({ page }: { page: Page }) {
             <AdultPriceNote />
           </div>
         ) : null}
-        {PlayButton ? <div className="mt-6 flex flex-col gap-3 pb-4 sm:flex-row">{PlayButton}</div> : null}
+        {PlayButton && !freeTop.length ? <div className="mt-6 flex flex-col gap-3 pb-4 sm:flex-row">{PlayButton}</div> : null}
       </PageHero>
+
+      {tool}
+
+      {freeTop.length ? (
+        <section id="free-questions" className="mx-auto max-w-2xl px-4 pt-6 sm:px-6">
+          <div className="rounded-2xl border-2 border-rose-500/60 bg-rose-500/5 p-4 sm:p-5">
+            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-rose-400">
+              Start here: {freeTop.length} free questions
+            </p>
+            <ol className="mt-3 space-y-2">
+              {freeTop.map((text, i) => (
+                <li
+                  key={text}
+                  className="flex gap-3 rounded-xl border border-border bg-surface/60 px-4 py-3 text-sm leading-relaxed text-foreground/90 sm:text-base"
+                >
+                  <span className="w-6 shrink-0 text-right font-extrabold tabular-nums text-rose-400">{i + 1}.</span>
+                  <span>{text}</span>
+                </li>
+              ))}
+            </ol>
+            {page.play ? (
+              <Link
+                href={page.play.href}
+                className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-rose-500 bg-rose-500 px-5 py-3 text-base font-extrabold text-white shadow-[0_0_24px_rgba(244,63,94,0.4)] transition-transform hover:-translate-y-0.5 sm:w-auto"
+              >
+                <Flame className="h-4 w-4" aria-hidden />
+                Play these on your phone
+                <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+            ) : null}
+            <p className="mt-3 text-xs text-muted">
+              The other {locked} are below, grouped by type.
+            </p>
+          </div>
+          <p className="mt-5 text-pretty text-base text-muted">{fillN(page.intro, page)}</p>
+        </section>
+      ) : null}
 
       {page.quickAnswer ? (
         <section className="mx-auto max-w-2xl px-4 pt-6 sm:px-6">
@@ -277,7 +319,7 @@ export function KeywordPageView({ page }: { page: Page }) {
         </section>
       ) : null}
 
-      {page.howTo ? (
+      {page.howTo && !freeTop.length ? (
         <section className="mx-auto max-w-2xl px-4 py-6 sm:px-6">
           <SectionHeading title="How to play" />
           <ol className="mt-4 flex flex-col gap-2">
@@ -327,7 +369,7 @@ export function KeywordPageView({ page }: { page: Page }) {
           <div key={section.heading} id={slugify(section.heading)} className="mt-8 scroll-mt-24">
             <SectionHeading title={section.heading} />
             {section.intro ? <p className="mt-2 text-sm text-muted">{section.intro}</p> : null}
-            {section.items.length ? (
+            {section.items.length && !freeTop.length ? (
             <ol className="mt-4 space-y-2">
               {section.items.map((item) => {
                 counter += 1;
@@ -385,6 +427,22 @@ export function KeywordPageView({ page }: { page: Page }) {
         {locked > 0 ? <LockedRest count={locked} free={shown} href={lockedHref} /> : null}
         {PlayButton ? <div className="mt-8">{PlayButton}</div> : null}
       </section>
+
+      {page.howTo && freeTop.length ? (
+        <section className="mx-auto max-w-2xl px-4 py-6 sm:px-6">
+          <SectionHeading title="How to play" />
+          <ol className="mt-4 flex flex-col gap-2">
+            {page.howTo.map((step, i) => (
+              <li key={step} className="glass-card flex items-start gap-3 px-4 py-3">
+                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-accent text-xs font-extrabold text-white">
+                  {i + 1}
+                </span>
+                <span className="pt-0.5 text-sm leading-relaxed text-muted sm:text-base">{step}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ) : null}
 
       {page.guide ? (
         <section className="mx-auto max-w-2xl px-4 py-6 sm:px-6">

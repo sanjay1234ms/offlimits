@@ -1,4 +1,6 @@
+import { ALTERNATIVE_PAGES } from "./alternatives";
 import { CHRISTMAS_PAGES } from "./christmas";
+import { EVENT_2027_PAGES } from "./events2027";
 import { DIRTY_TRUTH_OR_DARE_PAGE } from "./dirtyTruthOrDare";
 import { GAME_PAGES } from "./games";
 import { GUIDE_PAGES } from "./guides";
@@ -20,6 +22,8 @@ export type { KeywordItem, KeywordPage, KeywordSection, TriviaItem } from "./typ
 
 export const KEYWORD_PAGES: KeywordPage[] = [
   ...TRUTH_OR_DARE_PAGES,
+  ...EVENT_2027_PAGES,
+  ...ALTERNATIVE_PAGES,
   DIRTY_TRUTH_OR_DARE_PAGE,
   ...SEASONAL_PAGES,
   ...QUESTION_PAGES,

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HomeQuickStart } from "./HomeQuickStart";
 import { ArrowRight, Flame, Sparkles } from "lucide-react";
 import { CATALOG } from "@/data/catalog";
 import { ConfettiLink } from "./ConfettiLink";
@@ -87,6 +88,8 @@ export function Hero() {
           </h1>
 
           <RotatingWord />
+
+          <HomeQuickStart />
 
           <p className="max-w-xl text-pretty text-base text-muted sm:text-lg">
             Would You Rather, Never Have I Ever, Truth or Dare, trivia, charades
