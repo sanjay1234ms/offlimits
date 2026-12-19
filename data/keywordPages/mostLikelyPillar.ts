@@ -14,7 +14,7 @@ export const MOST_LIKELY_PILLAR_PAGE: KeywordPage = {
     "{n} \"who's most likely to\" questions, sorted so you can pick the right ones for your group: funny, for friends, for parties and big groups, juicy (but clean), deep, for couples, for work and for family. Read one out, count to three and point.",
   quickAnswer:
     "Good most likely to questions are specific and a little cheeky, like \"Who's most likely to cry at a dog food advert?\" or \"Who's most likely to text an ex tonight?\" Everyone counts to three and points at the person who fits best. Most fingers explains themselves.",
-  updated: "2026-11-25",
+  updated: "2026-12-18",
   sections: [
     {
       heading: "Funny most likely to questions",
@@ -133,6 +133,24 @@ export const MOST_LIKELY_PILLAR_PAGE: KeywordPage = {
         "Who's most likely to cry at their own wedding?",
         "Who's most likely to get a tattoo of someone's name?",
         "Who's most likely to have a crush on a friend's sibling?",
+      ],
+    },
+    {
+      heading: "Most likely to questions for Christmas and New Year's",
+      intro: "Seasonal ones for holiday parties, family dinners and the New Year's countdown.",
+      items: [
+        "Who's most likely to start playing Christmas music in November?",
+        "Who's most likely to fall asleep before midnight on New Year's Eve?",
+        "Who's most likely to break their New Year's resolution by January 3rd?",
+        "Who's most likely to regift a present they got last year?",
+        "Who's most likely to eat all the holiday cookies before guests arrive?",
+        "Who's most likely to wrap presents five minutes before they're opened?",
+        "Who's most likely to kiss a stranger at midnight?",
+        "Who's most likely to still have decorations up in March?",
+        "Who's most likely to cry during a holiday movie?",
+        "Who's most likely to text their ex 'Happy New Year'?",
+        "Who's most likely to win the gift exchange and keep the best gift?",
+        "Who's most likely to make the most ambitious resolution?",
       ],
     },
     {

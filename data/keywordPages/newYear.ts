@@ -1,0 +1,195 @@
+import type { KeywordPage } from "./types";
+
+/** New Year's Eve pages for families: games and a question list. */
+export const NEW_YEAR_PAGES: KeywordPage[] = [
+  {
+    path: "/new-years-eve-games-for-families",
+    title: "{n} New Year's Eve Games for Families & Kids (Easy, Free)",
+    description:
+      "{n} New Year's Eve games for families and kids: countdown games, balloon pops, year-in-review questions and early-midnight ideas. Easy, free and no prep needed.",
+    h1: "New Year's Eve Games for Families",
+    eyebrow: "🎉 Family New Year's Eve",
+    emojis: ["🎉", "🎈", "⏰"],
+    intro:
+      "{n} New Year's Eve games the whole family can play, from toddlers to grandparents. Most need nothing but a phone, a few balloons or a piece of paper, and plenty work for an early 'kids' midnight'.",
+    quickAnswer:
+      "Easy New Year's Eve games for families are a balloon countdown with a challenge in each balloon, family New Year's trivia, New Year's Would You Rather, a time capsule, freeze dance with noisemakers and a 'kids' midnight' countdown at 7 or 8 pm. They work for all ages and need little or no setup.",
+    updated: "2026-12-18",
+    sections: [
+      {
+        heading: "Countdown games for kids",
+        items: [
+          "Balloon countdown: put a small challenge or treat note in each balloon and pop one every hour until midnight (or bedtime).",
+          "Kids' midnight: play a New Year countdown video at 7 or 8 pm, with noisemakers and confetti, then off to bed.",
+          "Countdown bags: wrap one small activity per hour, like a craft, a snack or a dance party.",
+          "Noisemaker freeze dance: dance until the music stops, freeze, and anyone who moves blows the noisemaker.",
+          "Confetti race: race to pick up the most confetti in 30 seconds.",
+          "Balloon keep-up: keep a balloon off the floor for 60 seconds as a team.",
+        ],
+      },
+      {
+        heading: "Family games for the whole evening",
+        items: [
+          "Family year-in-review trivia: what was our best trip, the funniest moment, the worst dinner?",
+          "New Year's Would You Rather: would you rather stay up until midnight or wake up early for pancakes?",
+          "Family charades: act out the biggest moments of your family's year.",
+          "Most Likely To, family edition: who's most likely to keep their resolution?",
+          "Guess the resolution: everyone writes a resolution, mix them up, and guess who wrote each one.",
+          "Spin the wheel: put everyone's name on the wheel to pick who chooses the next game.",
+          "Board game marathon: play one game per hour until the countdown.",
+        ],
+      },
+      {
+        heading: "Crafts and keepsake games",
+        items: [
+          "Time capsule: everyone adds a drawing, a note and a prediction, sealed until next New Year's Eve.",
+          "Resolution jar: write goals on paper slips and read them out next year.",
+          "Make your own noisemakers from paper cups, tape and dry rice.",
+          "Party hat contest: decorate hats and vote on the best one.",
+          "Handprint calendar: everyone traces a hand on the first page of the new calendar.",
+        ],
+      },
+      {
+        heading: "Games for teens and older kids",
+        items: [
+          "New Year's truth or dare (clean): truths about the year and silly dares for the countdown.",
+          "Two Truths and a Lie, this-year edition: three things that happened to you this year.",
+          "Odd One Out: everyone gets the same word except the imposter.",
+          "Predictions for next year: write predictions for each family member and open them next year.",
+        ],
+      },
+    ],
+    howTo: [
+      "Decide on your midnight: real midnight, or an early 'kids' midnight' at 7 or 8 pm.",
+      "Pick one game for each hour and set up the balloon or bag countdown.",
+      "Mix quiet games like trivia with active ones like freeze dance.",
+      "Save the time capsule or resolutions for the last half hour.",
+    ],
+    tips: [
+      { title: "Celebrate with another time zone", body: "Kids can 'ring in the new year' with a country that hits midnight earlier, like the UK or Brazil, and still be in bed on time." },
+      { title: "Keep a phone game ready", body: "Would You Rather and Most Likely To run free on one phone, so there's always a game when energy dips." },
+    ],
+    faq: [
+      { q: "What games can families play on New Year's Eve?", a: "Balloon countdowns, family trivia about the year, New Year's Would You Rather, charades, freeze dance with noisemakers and a time capsule are all easy and work for every age." },
+      { q: "How do you celebrate New Year's Eve with young kids?", a: "Do an early 'kids' midnight' at 7 or 8 pm with a countdown video, noisemakers and confetti, then do the real midnight once they're asleep." },
+      { q: "What are New Year's Eve games that need no supplies?", a: "Would You Rather, Most Likely To, charades, Two Truths and a Lie and guess the resolution need nothing but a phone or paper." },
+    ],
+    play: { href: "/games/would-you-rather", label: "Play Would You Rather" },
+    related: ["/new-years-eve-party-games", "/questions/new-years-eve-questions", "/questions/new-years-eve-truth-or-dare", "/questions/would-you-rather-questions-for-kids", "/questions/most-likely-to-questions-for-family", "/wheel"],
+    group: "seasonal",
+  },
+  {
+    path: "/questions/new-years-eve-questions",
+    title: "{n} New Year's Eve Questions for Family, Friends & Kids",
+    description:
+      "{n} New Year's Eve questions to ask family, friends and kids: year-in-review questions, resolutions, would you rather and fun predictions for next year.",
+    h1: "New Year's Eve Questions",
+    eyebrow: "🥂 Questions for the countdown",
+    emojis: ["🥂", "💬", "🎆"],
+    intro:
+      "{n} New Year's Eve questions to look back on the year and ahead to the next one. Use them around the table, as a party game or as conversation starters before midnight.",
+    sections: [
+      {
+        heading: "Year-in-review questions",
+        items: [
+          "What was the best day you had this year?",
+          "What's something you learned this year that surprised you?",
+          "What was the funniest thing that happened to you this year?",
+          "Who made your year better, and how?",
+          "What's one thing you did this year that you were nervous about?",
+          "What was your favourite meal of the year?",
+          "What song will always remind you of this year?",
+          "What's the best movie or show you watched this year?",
+          "What's one thing you're proud of from this year?",
+          "If this year were a movie, what would the title be?",
+          "What was the hardest thing about this year, and what got you through it?",
+          "What's a small thing that made you happy this year?",
+          "What's the best trip or day out you had this year?",
+          "Which photo on your phone best sums up your year?",
+          "What's one thing you'd do differently if you could redo this year?",
+        ],
+      },
+      {
+        heading: "Questions about next year",
+        items: [
+          "What's one thing you want to try for the first time next year?",
+          "What's a habit you want to start, and one you want to stop?",
+          "Where would you most like to travel next year?",
+          "What's one skill you want to learn next year?",
+          "What word do you want to describe next year?",
+          "Who do you want to spend more time with next year?",
+          "What's something you want to say yes to more often?",
+          "What's one thing you'll do just for fun next year?",
+          "What would make next year a great year for you?",
+          "What's a goal that scares you a little?",
+          "If you could guarantee one thing about next year, what would it be?",
+          "What's one small change that could make a big difference next year?",
+        ],
+      },
+      {
+        heading: "New Year's questions for kids",
+        items: [
+          "What was the most fun thing you did this year?",
+          "What's something new you learned to do this year?",
+          "Who was your best friend this year?",
+          "What do you want to be really good at next year?",
+          "If you could have any superpower next year, what would it be?",
+          "What's one thing you want to do with our family next year?",
+          "What was your favourite toy or game this year?",
+          "How tall do you think you'll be next New Year's Eve?",
+          "What's the silliest thing you did this year?",
+          "What's one kind thing you want to do for someone next year?",
+          "Do you think you can stay up until midnight?",
+          "What should our family's New Year's tradition be?",
+        ],
+      },
+      {
+        heading: "New Year's Would You Rather",
+        items: [
+          "Would you rather stay up until midnight or wake up early for a big breakfast?",
+          "Would you rather relive the best day of this year or skip ahead to the best day of next year?",
+          "Would you rather keep one resolution perfectly or half-keep five?",
+          "Would you rather ring in the new year in Times Square or on a quiet beach?",
+          "Would you rather know one thing that will happen next year or get one wish?",
+          "Would you rather have confetti or fireworks at midnight?",
+          "Would you rather spend next New Year's Eve at home or travelling?",
+          "Would you rather give up social media or sweets for the whole year?",
+          "Would you rather learn a new language or a new instrument next year?",
+          "Would you rather redo this year with what you know now or start fresh?",
+        ],
+      },
+      {
+        heading: "Fun prediction questions for friends",
+        items: [
+          "Who in this group is most likely to move to a new city next year?",
+          "Who will be the first to break their resolution?",
+          "Who's most likely to take up a new hobby and quit it by March?",
+          "Who will go on the most trips next year?",
+          "Who's most likely to get a new pet next year?",
+          "Who will still be awake at 2 am tonight?",
+          "Who will have the biggest change by next New Year's Eve?",
+          "Who's most likely to start a business next year?",
+          "Who will text 'Happy New Year' first?",
+          "Who's most likely to be on time to every plan next year?",
+        ],
+      },
+    ],
+    howTo: [
+      "Go around the table and let each person pick a question for the person on their left.",
+      "Answer the year-in-review questions earlier in the evening and save the next-year questions for closer to midnight.",
+      "Write down everyone's prediction answers and read them out next New Year's Eve.",
+    ],
+    tips: [
+      { title: "Make it a tradition", body: "Keep the answers in a notebook or phone note and read last year's out before you start this year's." },
+      { title: "Turn it into a game", body: "Read a prediction question, count to three, and everyone points at who they think it is." },
+    ],
+    faq: [
+      { q: "What are good questions to ask on New Year's Eve?", a: "Ask year-in-review questions like 'What was your best day this year?' and next-year questions like 'What do you want to try for the first time?' Fun predictions and Would You Rather questions keep it light." },
+      { q: "What New Year's questions can I ask kids?", a: "Try 'What was the most fun thing you did this year?', 'What do you want to be really good at next year?' and 'What should our family's New Year's tradition be?'" },
+      { q: "How do you turn New Year's questions into a game?", a: "Use the prediction questions as Most Likely To: read one out, count to three, and everyone points. Or let each person draw a question for the person next to them." },
+    ],
+    play: { href: "/games/most-likely-to", label: "Play Most Likely To" },
+    related: ["/new-years-eve-games-for-families", "/new-years-eve-party-games", "/questions/new-years-eve-truth-or-dare", "/questions/most-likely-to-questions", "/questions/truth-or-dare-questions", "/questions/would-you-rather-questions-for-kids"],
+    group: "seasonal",
+  },
+];

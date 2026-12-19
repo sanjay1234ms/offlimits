@@ -462,6 +462,9 @@ export const SEASONAL_PAGES: KeywordPage[] = [
     emojis: ["🎆", "🥂", "🕛"],
     intro:
       "{n} New Year's Eve party games that fill the hours before midnight, from easy family games to ones for a room full of adults. Most need nothing but a phone.",
+    quickAnswer:
+      "The best New Year's Eve party games are a resolution swap, year-in-review Never Have I Ever, Most Likely To (next-year edition), hot seat and charades with the year's big moments for adults, plus a balloon countdown and time capsule for families. Save a countdown truth or dare for the last 10 minutes before midnight.",
+    updated: "2026-12-18",
     sections: [
       {
         heading: "Games for adults",
@@ -505,7 +508,7 @@ export const SEASONAL_PAGES: KeywordPage[] = [
       { q: "How do you keep a New Year's Eve party fun until midnight?", a: "Mix quiet table games with louder group ones, and save a short countdown game for the last 30 minutes so energy peaks at midnight." },
     ],
     play: { href: "/wheel", label: "Spin the wheel to pick the next game" },
-    related: ["/questions/new-years-eve-truth-or-dare", "/questions/hot-seat-questions", "/questions/two-truths-and-a-lie-ideas", "/questions/paranoia-questions", "/drinking-games", "/party-games-for-large-groups"],
+    related: ["/new-years-eve-games-for-families", "/questions/new-years-eve-questions", "/questions/new-years-eve-truth-or-dare", "/questions/hot-seat-questions", "/questions/two-truths-and-a-lie-ideas", "/questions/paranoia-questions", "/drinking-games", "/party-games-for-large-groups"],
     group: "seasonal",
   },
 ];

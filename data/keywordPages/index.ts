@@ -7,11 +7,13 @@ import { GIFT_PAGES } from "./gifts";
 import { MOST_LIKELY_PAGES } from "./mostLikely";
 import { MOST_LIKELY_PILLAR_PAGE } from "./mostLikelyPillar";
 import { NEVER_HAVE_I_EVER_PILLAR_PAGE } from "./neverHaveIEverPillar";
+import { NEW_YEAR_PAGES } from "./newYear";
 import { QUESTION_PAGES } from "./questions";
 import { SEASONAL_PAGES } from "./seasonal";
 import { SECRET_SANTA_PAGES } from "./secretSanta";
 import { TRIVIA_PAGES } from "./trivia";
 import { TRUTH_OR_DARE_PAGES } from "./truthOrDare";
+import { VIRTUAL_PAGES } from "./virtual";
 import type { KeywordItem, KeywordPage } from "./types";
 
 export type { KeywordItem, KeywordPage, KeywordSection, TriviaItem } from "./types";
@@ -31,6 +33,8 @@ export const KEYWORD_PAGES: KeywordPage[] = [
   ...HOLIDAY_ADULT_PAGES,
   ...GUIDE_PAGES,
   ...SECRET_SANTA_PAGES,
+  ...VIRTUAL_PAGES,
+  ...NEW_YEAR_PAGES,
 ];
 
 export function keywordPageByPath(path: string): KeywordPage | undefined {

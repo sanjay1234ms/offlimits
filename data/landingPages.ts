@@ -209,6 +209,9 @@ export const LANDING_PAGES: Record<string, LandingPage> = {
       { q: "Do people need to sign up?", a: "No. There is no signup, no download and no cost." },
     ],
     related: [
+      { href: "/office-holiday-party-games", label: "Office holiday party games", emoji: "🎄" },
+      { href: "/virtual-team-building-games", label: "Virtual team building games", emoji: "🤝" },
+      { href: "/microsoft-teams-games", label: "Microsoft Teams meeting games", emoji: "💼" },
       { href: "/questions/christmas-most-likely-to-questions", label: "Christmas Most Likely To (office edition)", emoji: "🎅" },
       { href: "/mafia-game", label: "Mafia party game", emoji: "🕴️" },
       { href: "/most-likely-to-game", label: "Most Likely To voting game", emoji: "🗳️" },
@@ -638,6 +641,10 @@ export const LANDING_PAGES: Record<string, LandingPage> = {
       { q: "Are they work-appropriate?", a: "Yes. Use the Office filter for work-safe questions. Adult modes stay off unless someone turns them on." },
     ],
     related: [
+      { href: "/zoom-games", label: "Games to play on Zoom", emoji: "🎥" },
+      { href: "/google-meet-games", label: "Google Meet games", emoji: "📹" },
+      { href: "/microsoft-teams-games", label: "Microsoft Teams games", emoji: "💼" },
+      { href: "/virtual-team-building-games", label: "Virtual team building games", emoji: "🤝" },
       { href: "/werewolf-game", label: "Werewolf game (narrator app)", emoji: "🐺" },
       { href: "/baby-shower-games", label: "Baby shower games", emoji: "🍼" },
       { href: "/bridal-shower-games", label: "Bridal shower games", emoji: "💐" },
