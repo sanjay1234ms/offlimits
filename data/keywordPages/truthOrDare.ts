@@ -15,7 +15,7 @@ export const TRUTH_OR_DARE_PAGES: KeywordPage[] = [
       "{n} truth or dare questions, sorted so you can find the right one fast: funny truths, truths for friends, embarrassing and deep truths, dares you can do anywhere, and versions for playing over text. Every one is fun without being mean. Some people call it truth and dare, or do or dare: same game, same questions.",
     quickAnswer:
       "Good truth or dare questions are personal but not cruel: funny truths like \"What's the most embarrassing song on your playlist?\", juicier ones like \"Who was your first crush?\" and harmless dares like \"Talk in an accent until your next turn.\" Pick the section that matches your group, and give everyone one free skip.",
-    updated: "2026-12-13",
+    updated: "2026-12-18",
     sections: [
       {
         heading: "Funny truth questions",
@@ -126,6 +126,27 @@ export const TRUTH_OR_DARE_PAGES: KeywordPage[] = [
           "Dare: Narrate the next minute of the game like a nature documentary.",
           "Dare: Hold a plank until it's your turn again, or for 30 seconds.",
           "Dare: Say something nice about every player in one breath.",
+        ],
+      },
+      {
+        heading: "Hard truth questions",
+        intro: "Harder truths for friends who already know each other well. Everyone gets one skip.",
+        items: [
+          "What's the biggest lie you've ever told and gotten away with?",
+          "What's something you've never told your parents?",
+          "Who in this room would you call first in an emergency, and who last?",
+          "What's the most selfish thing you've ever done?",
+          "What's a secret you've kept from your best friend?",
+          "Have you ever pretended to be sick to get out of plans? What were the plans?",
+          "What's the meanest thing you've ever said about someone in this room?",
+          "What's one thing you'd change about yourself if you could?",
+          "What's the worst thing you've ever done at work or school without getting caught?",
+          "What's a rumor about you that was actually true?",
+          "Who here do you think knows you the least, and why?",
+          "What's something you judge other people for that you secretly do?",
+          "What's the most trouble you've ever been in?",
+          "Have you ever read someone else's messages without them knowing?",
+          "What's one thing you're glad nobody in this room knows about you, and can you give a hint?",
         ],
       },
       {

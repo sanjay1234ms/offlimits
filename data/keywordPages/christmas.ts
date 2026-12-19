@@ -82,7 +82,7 @@ export const CHRISTMAS_PAGES: KeywordPage[] = [
       { q: "Can we play it on one phone?", a: "Yes. Open truth or dare on OffLimits, keep the clean pack on, and pass the phone around the circle." },
     ],
     play: { href: "/games/truth-or-dare", label: "Play truth or dare on one phone" },
-    related: ["/questions/christmas-would-you-rather-questions", "/questions/christmas-most-likely-to-questions", "/questions/christmas-never-have-i-ever", "/christmas-games-for-families", "/christmas-party-games"],
+    related: ["/questions/truth-or-dare-questions", "/questions/christmas-would-you-rather-questions", "/questions/christmas-most-likely-to-questions", "/questions/christmas-never-have-i-ever", "/christmas-games-for-families", "/christmas-party-games"],
     group: "seasonal",
   },
   {
@@ -298,7 +298,7 @@ export const CHRISTMAS_PAGES: KeywordPage[] = [
       { q: "Can kids play?", a: "Yes. Use the kids and family sections. Every question on this page is clean." },
     ],
     play: { href: "/most-likely-to-game", label: "Play Most Likely To voting" },
-    related: ["/questions/most-likely-to-questions-for-family", "/questions/christmas-truth-or-dare", "/questions/christmas-this-or-that", "/office-party-games", "/christmas-party-games"],
+    related: ["/questions/most-likely-to-questions", "/questions/most-likely-to-questions-for-family", "/questions/christmas-truth-or-dare", "/questions/christmas-this-or-that", "/office-party-games", "/christmas-party-games"],
     group: "seasonal",
   },
   {

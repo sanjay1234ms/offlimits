@@ -207,7 +207,7 @@ export const MOST_LIKELY_PAGES: KeywordPage[] = [
       { q: "Are these questions dirty?", a: "No, the flirty section is suggestive at most. For explicit questions, see our dirty most likely to questions (18+)." },
     ],
     play: { href: "/valentines-day-games", label: "Play the couples quiz" },
-    related: ["/questions/questions-to-ask-your-partner", "/questions/would-you-rather-questions-for-couples", "/questions/dirty-most-likely-to-questions", "/couples-games"],
+    related: ["/questions/most-likely-to-questions", "/questions/questions-to-ask-your-partner", "/questions/would-you-rather-questions-for-couples", "/questions/dirty-most-likely-to-questions", "/couples-games"],
     group: "questions",
   },
   {
@@ -269,7 +269,7 @@ export const MOST_LIKELY_PAGES: KeywordPage[] = [
       { q: "When can families play Most Likely To?", a: "Thanksgiving, Christmas, birthdays, road trips and family game night. It needs nothing but a list." },
     ],
     play: VOTE_PLAY,
-    related: ["/thanksgiving-games", "/christmas-party-games", "/questions/funny-most-likely-to-questions", "/questions/trivia-questions-for-kids"],
+    related: ["/questions/most-likely-to-questions", "/thanksgiving-games", "/christmas-party-games", "/questions/funny-most-likely-to-questions", "/questions/trivia-questions-for-kids"],
     group: "questions",
   },
   {
@@ -330,7 +330,7 @@ export const MOST_LIKELY_PAGES: KeywordPage[] = [
       { q: "Are these questions appropriate for teens?", a: "Yes. They're juicy but clean: crushes, school and sleepover drama, nothing explicit." },
     ],
     play: VOTE_PLAY,
-    related: ["/questions/truth-or-dare-questions-for-teens", "/questions/would-you-rather-questions-for-teens", "/questions/never-have-i-ever-for-teens", "/sleepover-games"],
+    related: ["/questions/most-likely-to-questions", "/questions/truth-or-dare-questions-for-teens", "/questions/would-you-rather-questions-for-teens", "/questions/never-have-i-ever-for-teens", "/sleepover-games"],
     group: "questions",
   },
   {
@@ -402,7 +402,7 @@ export const MOST_LIKELY_PAGES: KeywordPage[] = [
       MLT_FAQ_HOW,
     ],
     play: { href: "/bachelorette-party-games", label: "Play the 18+ Bride Edition deck" },
-    related: ["/questions/dirty-truth-or-dare-questions", "/questions/dirty-would-you-rather-questions", "/questions/juicy-never-have-i-ever-questions", "/18-plus-party-games"],
+    related: ["/questions/most-likely-to-questions", "/questions/dirty-truth-or-dare-questions", "/questions/dirty-would-you-rather-questions", "/questions/juicy-never-have-i-ever-questions", "/18-plus-party-games"],
     group: "questions",
     adult: true,
   },
