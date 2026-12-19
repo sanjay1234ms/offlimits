@@ -15,16 +15,16 @@ export const VIRTUAL_PAGES: KeywordPage[] = [
     intro:
       "{n} games that actually work on a Zoom call, from 2-minute icebreakers to full Werewolf nights. Every one runs free in a browser, so nobody has to download anything.",
     quickAnswer:
-      "The best games to play on Zoom are Werewolf or Mafia for groups of 6 or more, Would You Rather and Most Likely To as icebreakers, Charades and Odd One Out for laughs, and trivia for teams. Share your screen for card games, or open a Party Room so everyone plays on their own phone while staying on the call.",
+      "The best games to play on Zoom are Werewolf or Mafia for groups of 6 or more, Would You Rather and Most Likely To as icebreakers, Charades and Never Have I Ever for laughs, and trivia for teams. Share your screen for card games, or open a Party Room so everyone plays on their own phone while staying on the call.",
     updated: "2026-12-18",
     compare: {
       heading: "Zoom games compared",
       columns: ["Game", "Players", "How it runs on Zoom", "Best for"],
       rows: [
-        { name: "Werewolf", href: "/werewolf-game", cells: ["6-20", "Party Room: secret roles on each phone", "Friends and big groups"] },
+        { name: "Werewolf", href: "/werewolf-game", cells: ["6-20", "Werewolf room: secret roles on each phone", "Friends and big groups"] },
         { name: "Would You Rather", href: "/games/would-you-rather", cells: ["2+", "Share screen, everyone answers out loud", "Icebreakers"] },
         { name: "Most Likely To", href: "/games/most-likely-to", cells: ["3+", "Share screen, point at your camera", "Friends and family"] },
-        { name: "Odd One Out", href: "/games/odd-one-out", cells: ["3-30", "Party Room: one imposter word", "Quick laughs"] },
+        { name: "This or That", href: "/games/this-or-that", cells: ["2+", "Party Room: same card on every phone", "Fast warm-ups"] },
         { name: "Charades", href: "/games/charades", cells: ["4-20", "Actor sees the word, team guesses on camera", "Active groups"] },
         { name: "Trivia", href: "/games/trivia", cells: ["2+", "Host shares screen, teams use chat", "Coworkers and teams"] },
         { name: "Never Have I Ever", href: "/games/never-have-i-ever", cells: ["3+", "Share screen, fingers up on camera", "Close friends"] },
@@ -34,10 +34,10 @@ export const VIRTUAL_PAGES: KeywordPage[] = [
       {
         heading: "Zoom games for friends",
         items: [
-          "Werewolf: open a Party Room, share the 4-letter code in chat, and everyone gets a secret role on their own phone. The narrator voice runs the night.",
+          "Werewolf: open a Werewolf room, share the room code in chat, and everyone gets a secret role on their own phone. The narrator voice runs the night.",
           "Never Have I Ever: hold ten fingers up to the camera and put one down for everything you've done.",
           "Most Likely To: read the prompt, count to three, and everyone points at a face on their screen.",
-          "Odd One Out: everyone gets the same word except the imposter, who has to fake it.",
+          "Would You Rather in a Party Room: everyone sees the same question on their own phone and votes.",
           "Truth or Dare: one person shares the deck, the rest take turns. Pick dares people can do on camera.",
           "Hot seat: one person, 60 seconds, any question from the group.",
         ],
@@ -70,13 +70,13 @@ export const VIRTUAL_PAGES: KeywordPage[] = [
       "Switch games every 15 to 20 minutes before the energy drops.",
     ],
     tips: [
-      { title: "Use a Party Room for secret roles", body: "Games like Werewolf and Odd One Out need secret information. A Party Room sends each person their role on their own phone, so nothing leaks through screen share." },
+      { title: "Use a room for secret roles", body: "Werewolf and Mafia need secret roles. A Werewolf room sends each person their role on their own phone, so nothing leaks through screen share." },
       { title: "Mute the room during reveals", body: "Ask everyone to unmute only to vote or guess. It cuts echo and makes big reveals land." },
     ],
     faq: [
-      { q: "What games can you play on Zoom for free?", a: "Werewolf, Mafia, Would You Rather, Most Likely To, Charades, Odd One Out, Never Have I Ever and trivia all run free in a browser on PlayOffLimits. No download or account is needed." },
-      { q: "How do you play games on Zoom with friends?", a: "Either share your screen and play a card game together, or open a Party Room and paste the 4-letter code in the chat so everyone joins from their own phone while staying on the call." },
-      { q: "What are good Zoom games for large groups?", a: "Werewolf and Mafia work with up to 20 players. Odd One Out works with up to 30. Trivia in teams works with any size." },
+      { q: "What games can you play on Zoom for free?", a: "Werewolf, Mafia, Would You Rather, Most Likely To, This or That, Charades, Never Have I Ever and trivia all run free in a browser on PlayOffLimits. No download or account is needed." },
+      { q: "How do you play games on Zoom with friends?", a: "Either share your screen and play a card game together, or open a Party Room and paste the room code in the chat so everyone joins from their own phone while staying on the call." },
+      { q: "What are good Zoom games for large groups?", a: "Werewolf and Mafia work with up to 20 players. A Party Room lets everyone answer Would You Rather or Most Likely To on their own phone, and trivia in teams works with any size." },
       { q: "Do these Zoom games work on Google Meet and Teams too?", a: "Yes. Every game runs in a browser, so it works the same on Zoom, Google Meet, Microsoft Teams, FaceTime or Discord." },
     ],
     play: { href: "/party", label: "Open a Party Room for your call" },
@@ -101,7 +101,7 @@ export const VIRTUAL_PAGES: KeywordPage[] = [
         heading: "Google Meet games for friends",
         items: [
           "Werewolf: secret roles on every phone, a narrator voice and a group vote every day.",
-          "Odd One Out: one imposter, one secret word, and a vote at the end.",
+          "This or That in a Party Room: the same choice on every phone, and everyone taps an answer.",
           "Most Likely To: read the prompt and everyone types a name in the chat on three.",
           "Never Have I Ever: fingers up to the camera, one goes down for each confession.",
           "Truth or Dare: present the deck tab and pass turns around the grid.",
@@ -176,7 +176,7 @@ export const VIRTUAL_PAGES: KeywordPage[] = [
         items: [
           "Team trivia: split into breakout rooms, then the host reveals answers and scores.",
           "Werewolf or Mafia: secret roles on each phone and a group vote. Great for teams that like a debate.",
-          "Odd One Out: one person doesn't know the secret word and has to bluff.",
+          "Would You Rather in a Party Room: the same question on every phone, and everyone votes.",
           "Charades: the actor sees the prompt on their phone, the team guesses on camera.",
           "Most Likely To, office edition: who's most likely to have 47 browser tabs open?",
           "Pictionary on the Teams whiteboard: draw, guess, rotate.",
@@ -204,7 +204,7 @@ export const VIRTUAL_PAGES: KeywordPage[] = [
     faq: [
       { q: "Can you play games on Microsoft Teams?", a: "Yes. Share a browser window with a free game in the meeting, or post a Party Room code in the chat so everyone plays on their own phone. Nothing needs to be installed in Teams." },
       { q: "What are quick games to play in a Teams meeting?", a: "This or That, a one-word check-in, Two Truths and a Lie and a work-friendly Would You Rather each take under 5 minutes." },
-      { q: "What games work for a virtual team social on Teams?", a: "Team trivia in breakout rooms, Werewolf or Mafia, Odd One Out and charades all work well for a 30 to 60 minute team social." },
+      { q: "What games work for a virtual team social on Teams?", a: "Team trivia in breakout rooms, Werewolf or Mafia, Party Room question games and charades all work well for a 30 to 60 minute team social." },
     ],
     play: { href: "/games/trivia", label: "Start team trivia" },
     related: ["/virtual-team-building-games", "/zoom-games", "/google-meet-games", "/office-party-games", "/office-holiday-party-games", "/questions/icebreaker-games-for-work"],
@@ -221,7 +221,7 @@ export const VIRTUAL_PAGES: KeywordPage[] = [
     intro:
       "{n} virtual team building games and activities that remote teams actually enjoy. All free, all in a browser, and all built to work on Zoom, Microsoft Teams or Google Meet.",
     quickAnswer:
-      "The best free virtual team building games are team trivia, Werewolf or Mafia, Two Truths and a Lie, Would You Rather with work-safe questions, Odd One Out and charades. Use a 5-minute icebreaker at the start of regular meetings, and a 30 to 60 minute game like trivia or Werewolf for a monthly team social.",
+      "The best free virtual team building games are team trivia, Werewolf or Mafia, Two Truths and a Lie, Would You Rather with work-safe questions, Most Likely To and charades. Use a 5-minute icebreaker at the start of regular meetings, and a 30 to 60 minute game like trivia or Werewolf for a monthly team social.",
     updated: "2026-12-18",
     compare: {
       heading: "Virtual team building games compared",
@@ -231,7 +231,7 @@ export const VIRTUAL_PAGES: KeywordPage[] = [
         { name: "Werewolf / Mafia", href: "/werewolf-game", cells: ["6-20", "20-40 min", "Debate and trust"] },
         { name: "Two Truths and a Lie", href: "/questions/two-truths-and-a-lie-ideas", cells: ["3-15", "10 min", "Getting to know new hires"] },
         { name: "Would You Rather", href: "/games/would-you-rather", cells: ["2+", "5-15 min", "Meeting warm-ups"] },
-        { name: "Odd One Out", href: "/games/odd-one-out", cells: ["3-30", "10 min", "Quick laughs"] },
+        { name: "Most Likely To", href: "/games/most-likely-to", cells: ["3+", "5-15 min", "Laughs and team in-jokes"] },
         { name: "Charades", href: "/games/charades", cells: ["4-20", "15-20 min", "Energy boost"] },
         { name: "This or That", href: "/games/this-or-that", cells: ["2+", "3-5 min", "Cameras-off groups"] },
       ],
@@ -255,7 +255,7 @@ export const VIRTUAL_PAGES: KeywordPage[] = [
           "Werewolf: the team has to find the hidden wolves through discussion and votes.",
           "Mafia night: same idea with a mafia theme and a narrator.",
           "Charades relay: teams race to guess five prompts the fastest.",
-          "Odd One Out rounds: everyone gets the secret word except one teammate.",
+          "Most Likely To in a Party Room: everyone votes on their own phone, then the results come up together.",
           "Virtual escape-style riddles: teams solve riddles in breakout rooms and report back.",
         ],
       },
@@ -280,10 +280,10 @@ export const VIRTUAL_PAGES: KeywordPage[] = [
       { title: "Let quieter people play in the chat", body: "Games like This or That and trivia let people answer in text, so nobody has to perform on camera." },
     ],
     faq: [
-      { q: "What are good virtual team building games?", a: "Team trivia, Werewolf or Mafia, Two Truths and a Lie, Would You Rather, Odd One Out and charades are all free, quick to explain and work on any video call." },
+      { q: "What are good virtual team building games?", a: "Team trivia, Werewolf or Mafia, Two Truths and a Lie, Would You Rather, Most Likely To and charades are all free, quick to explain and work on any video call." },
       { q: "How do you do team building virtually?", a: "Open regular meetings with a 5-minute icebreaker, run a 30 to 60 minute team game once a month, and use breakout rooms so smaller groups can talk." },
       { q: "Are there free virtual team building activities?", a: "Yes. Every game on this page is free in a browser with no download or account, and works on Zoom, Microsoft Teams and Google Meet." },
-      { q: "What's a good virtual team building game for large teams?", a: "Team trivia scales to 100 people with breakout rooms. Odd One Out works with up to 30 in one room." },
+      { q: "What's a good virtual team building game for large teams?", a: "Team trivia scales to 100 people with breakout rooms, and a Party Room lets the whole team answer question games on their own phones." },
     ],
     play: { href: "/games/trivia", label: "Start team trivia" },
     related: ["/microsoft-teams-games", "/zoom-games", "/google-meet-games", "/office-holiday-party-games", "/questions/icebreaker-games-for-work", "/secret-santa/virtual"],
@@ -339,7 +339,7 @@ export const VIRTUAL_PAGES: KeywordPage[] = [
           "Virtual Christmas trivia with teams in breakout rooms.",
           "Virtual Secret Santa: draw names online and mail gifts before the call.",
           "Holiday Would You Rather: answer in the chat at the same time.",
-          "Werewolf in a Party Room: secret roles on every phone, great for remote teams.",
+          "Werewolf in a Werewolf room: secret roles on every phone, great for remote teams.",
         ],
       },
     ],
