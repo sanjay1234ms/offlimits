@@ -52,6 +52,17 @@ export interface KeywordPage {
     columns: [string, string, string, string];
     rows: { name: string; href?: string; cells: [string, string, string] }[];
   };
+  /** "Pick by group size" table: one recommended game per group size. */
+  sizeGuide?: {
+    heading: string;
+    rows: { size: string; pick: string; href?: string; why: string }[];
+  };
+  /** Longer practical advice, rendered as short titled paragraphs. */
+  guide?: {
+    heading: string;
+    intro?: string;
+    blocks: { title: string; body: string }[];
+  };
   /** "Updated" date shown on answer-style pages, ISO yyyy-mm-dd. */
   updated?: string;
 }

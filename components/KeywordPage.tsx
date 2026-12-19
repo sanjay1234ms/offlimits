@@ -243,6 +243,40 @@ export function KeywordPageView({ page }: { page: Page }) {
         </section>
       ) : null}
 
+      {page.sizeGuide ? (
+        <section className="mx-auto max-w-2xl px-4 py-6 sm:px-6">
+          <SectionHeading title={page.sizeGuide.heading} />
+          <div className="mt-4 overflow-x-auto rounded-2xl border border-border">
+            <table className="w-full text-left text-xs sm:text-sm">
+              <thead className="bg-surface/80 text-xs uppercase tracking-wide text-muted">
+                <tr>
+                  <th scope="col" className="px-2 py-2.5 font-extrabold sm:px-3">Group size</th>
+                  <th scope="col" className="px-2 py-2.5 font-extrabold sm:px-3">Play this</th>
+                  <th scope="col" className="px-2 py-2.5 font-extrabold sm:px-3">Why</th>
+                </tr>
+              </thead>
+              <tbody>
+                {page.sizeGuide.rows.map((r) => (
+                  <tr key={r.size} className="border-t border-border bg-surface/40">
+                    <th scope="row" className="px-2 py-2.5 font-bold text-foreground sm:px-3">{r.size}</th>
+                    <td className="px-2 py-2.5 font-bold sm:px-3">
+                      {r.href ? (
+                        <Link href={r.href} className="text-accent underline-offset-2 hover:underline">
+                          {r.pick}
+                        </Link>
+                      ) : (
+                        r.pick
+                      )}
+                    </td>
+                    <td className="px-2 py-2.5 text-muted sm:px-3">{r.why}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ) : null}
+
       {page.howTo ? (
         <section className="mx-auto max-w-2xl px-4 py-6 sm:px-6">
           <SectionHeading title="How to play" />
@@ -351,6 +385,23 @@ export function KeywordPageView({ page }: { page: Page }) {
         {locked > 0 ? <LockedRest count={locked} free={shown} href={lockedHref} /> : null}
         {PlayButton ? <div className="mt-8">{PlayButton}</div> : null}
       </section>
+
+      {page.guide ? (
+        <section className="mx-auto max-w-2xl px-4 py-6 sm:px-6">
+          <SectionHeading title={page.guide.heading} />
+          {page.guide.intro ? (
+            <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">{page.guide.intro}</p>
+          ) : null}
+          <div className="mt-4 flex flex-col gap-5">
+            {page.guide.blocks.map((b) => (
+              <div key={b.title}>
+                <h3 className="text-base font-extrabold text-foreground sm:text-lg">{b.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted sm:text-base">{b.body}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       {page.tips?.length ? (
         <section className="mx-auto max-w-2xl px-4 py-6 sm:px-6">
