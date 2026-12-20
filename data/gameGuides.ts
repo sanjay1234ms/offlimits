@@ -862,8 +862,8 @@ export const GAME_GUIDES: Record<string, GameGuide> = {
         a: "It weights the deck toward prompts that work for that headcount, small-group intimacy versus big-room chaos. It is not a player roster.",
       },
       {
-        q: "The 18+ deck stopped after three cards.",
-        a: "That is the free preview. Enter the access code or grab the 24-Hour Party Pass from the paywall to unlock the full deck everywhere for a day.",
+        q: "The 18+ deck stopped after ten cards.",
+        a: "That is the free preview: the first 10 cards are free. Enter the access code or grab the 24-Hour Party Pass from the paywall to unlock the full deck everywhere for a day.",
       },
       {
         q: "My Share card will not copy to the clipboard.",
@@ -934,8 +934,8 @@ export const GAME_GUIDES: Record<string, GameGuide> = {
         a: "It weights the deck for the room size, not a player list. There is no roster in this game.",
       },
       {
-        q: "Only three cards in the 18+ deck.",
-        a: "That is the free preview limit. Unlock the full uncensored deck with the code or the 24-Hour Party Pass.",
+        q: "Only ten cards in the 18+ deck.",
+        a: "That is the free preview limit: 10 cards free. Unlock the full uncensored deck with the code or the 24-Hour Party Pass.",
       },
       {
         q: "Share to Instagram opened the website, not the app.",
@@ -1006,8 +1006,8 @@ export const GAME_GUIDES: Record<string, GameGuide> = {
         a: "It weights the deck for the headcount. No roster is created.",
       },
       {
-        q: "18+ locked after three cards.",
-        a: "Preview limit. Unlock with the code or the 24-Hour Party Pass for the full deck across every game.",
+        q: "18+ locked after ten cards.",
+        a: "That is the 10-card free preview. Unlock with the code or the 24-Hour Party Pass for the full deck across every game.",
       },
       {
         q: "The Hot Potato buzzer is not making a sound.",
