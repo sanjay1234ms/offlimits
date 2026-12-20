@@ -3,7 +3,7 @@
  * in-memory otherwise or if the tables are missing. Quiz answers and pool
  * results never leave the server until they're meant to. */
 
-export type BoardKind = "quiz" | "pool" | "wolf";
+export type BoardKind = "quiz" | "pool" | "wolf" | "imposter";
 
 export interface QuizQuestion {
   q: string;
@@ -295,7 +295,7 @@ async function liveBoard(id: string): Promise<BoardRow | null> {
   // Quiz and pool only: werewolf rooms (lib/wolfStore.ts) hold secret roles.
   if (!/^[a-z0-9]{6,16}$/.test(id)) return null;
   const b = await db.getBoard(id);
-  return b && b.kind !== "wolf" && new Date(b.expires_at).getTime() > Date.now() ? b : null;
+  return b && (b.kind === "quiz" || b.kind === "pool") && new Date(b.expires_at).getTime() > Date.now() ? b : null;
 }
 
 export async function getBoard(id: string): Promise<BoardView | null> {
