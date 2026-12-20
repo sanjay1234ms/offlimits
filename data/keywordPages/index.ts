@@ -4,6 +4,7 @@ import { EVENT_2027_PAGES } from "./events2027";
 import { DIRTY_TRUTH_OR_DARE_PAGE } from "./dirtyTruthOrDare";
 import { GAME_PAGES } from "./games";
 import { GUIDE_PAGES } from "./guides";
+import { IMPOSTER_PAGES } from "./imposter";
 import { HOLIDAY_ADULT_PAGES } from "./holidayAdult";
 import { GIFT_PAGES } from "./gifts";
 import { MOST_LIKELY_PAGES } from "./mostLikely";
@@ -24,6 +25,7 @@ export const KEYWORD_PAGES: KeywordPage[] = [
   ...TRUTH_OR_DARE_PAGES,
   ...EVENT_2027_PAGES,
   ...ALTERNATIVE_PAGES,
+  ...IMPOSTER_PAGES,
   DIRTY_TRUTH_OR_DARE_PAGE,
   ...SEASONAL_PAGES,
   ...QUESTION_PAGES,

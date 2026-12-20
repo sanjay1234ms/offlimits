@@ -14,9 +14,27 @@ export const DIRTY_TRUTH_OR_DARE_PAGE: KeywordPage = {
     "{n} dirty truth or dare questions for adults who know each other well, sorted from flirty to bold: truths about crushes, exes and your love life, party dares, couples-only dares and ones you can send over text. Spicy and revealing, never graphic, and anyone can skip. Also known as spicy truth or dare, 18+ truth or dare or adult truth or dare.",
   quickAnswer:
     "The best dirty truth or dare questions are flirty and revealing rather than explicit: \"Who in this room would you most want to kiss?\", \"What's the boldest text you've ever sent?\" and dares like \"Read your last flirty text out loud.\" Start mild, agree the vibe first, and give everyone one free skip.",
-  updated: "2026-12-13",
+  updated: "2026-12-19",
   freeItems: 10,
   sections: [
+    {
+      heading: "Spicier truths and dares",
+      intro: "Level 4 on our spicy meter: one step below the top. Save these for a group that's already warmed up.",
+      items: [
+        "What's one kink you've always been curious about but never tried?",
+        "What's your go-to move in bed that never fails?",
+        "Have you ever had a one-night stand you still think about?",
+        "What's the wildest place you've ever hooked up?",
+        "What's the boldest thing you've ever said during dirty talk?",
+        "Have you ever sent nudes you instantly regretted?",
+        "Blindfold or handcuffs: which would you rather try tonight?",
+        "Have you ever tried role play with a partner? Who were you?",
+        "What's your body count, and is it higher or lower than people think?",
+        "Give the person of your choice a 30-second lap dance (clothes stay on).",
+        "Whisper your best line of dirty talk to the person on your left.",
+        "Describe your favourite lingerie or underwear in full detail.",
+      ],
+    },
     {
       heading: "Flirty truth questions",
       intro: "Warm-up truths to get everyone talking. Good for the first few rounds.",

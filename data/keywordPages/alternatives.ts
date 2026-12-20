@@ -236,7 +236,7 @@ export const ALTERNATIVE_PAGES: KeywordPage[] = [
       { q: "Is OffLimits connected to Among Us?", a: "No. OffLimits is independent and isn't affiliated with Innersloth or Among Us." },
     ],
     play: { href: "/werewolf-game", label: "Play Werewolf" },
-    related: ["/werewolf-game", "/mafia-game", "/games-like-jackbox", "/games-like-codenames", "/zoom-games", "/party-games-for-large-groups"],
+    related: ["/imposter-game", "/werewolf-game", "/mafia-game", "/games-like-jackbox", "/games-like-codenames", "/zoom-games", "/party-games-for-large-groups"],
     group: "games",
   },
   {

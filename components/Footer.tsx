@@ -120,6 +120,7 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
     links: [
       { label: "Games Like Jackbox", href: "/games-like-jackbox" },
       { label: "Kahoot Alternatives", href: "/kahoot-alternatives" },
+      { label: "Imposter Game", href: "/imposter-game" },
       { label: "Games Like Among Us", href: "/games-like-among-us" },
       { label: "Games Like Codenames", href: "/games-like-codenames" },
       { label: "Games Like Mafia", href: "/werewolf-game" },
