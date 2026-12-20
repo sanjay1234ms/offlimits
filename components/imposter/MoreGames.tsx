@@ -4,7 +4,7 @@ import { keywordPageByPath } from "@/data/keywordPages";
 const GUIDES = [
   { href: "/imposter-game", label: "How to play the imposter game", emoji: "🎮" },
   { href: "/imposter-game#imposter-game-tips-if-you-re-the-imposter", label: "Imposter game tips: how to win", emoji: "🏆" },
-  { href: "/games/odd-one-out", label: "Imposter on one phone (pass-the-phone)", emoji: "📱" },
+  { href: "/imposter-game/one-phone", label: "Imposter on one phone (pass-the-phone)", emoji: "📱" },
   { href: "/games-like-among-us", label: "Games like Among Us", emoji: "🚀" },
   { href: "/games-like-codenames", label: "Games like Codenames", emoji: "🔤" },
   { href: "/games-like-jackbox", label: "Games like Jackbox", emoji: "📺" },

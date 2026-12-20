@@ -20,9 +20,10 @@ const ROWS: { title: string; slugs: string[] }[] = [
   {
     title: "Loud and competitive",
     slugs: [
+      "imposter",
+      "odd-one-out",
       "trivia",
       "charades",
-      "odd-one-out",
       "fake-news-factory",
       "buzzkill",
       "fast-5",
@@ -46,7 +47,13 @@ const ROWS: { title: string; slugs: string[] }[] = [
       "bridal-shower-bingo",
       "baby-prediction-pool",
       "price-is-right-baby",
+      "white-elephant",
+      "super-bowl-squares",
     ],
+  },
+  {
+    title: "Daily puzzles",
+    slugs: ["word-heist", "off-the-map", "close-call"],
   },
 ];
 

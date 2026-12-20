@@ -90,7 +90,8 @@ Key facts:
 - [Super Bowl squares generator](https://playofflimits.com/super-bowl-squares): free 10x10 squares board with random numbers, quarter winners and printing.
 
 ## Free alternatives
-- [Imposter game](https://playofflimits.com/imposter-game): how to play the imposter game free on one phone, plus imposter word lists by category.
+- [Imposter game online](https://playofflimits.com/imposter-game): free multiplayer imposter rooms, everyone on their own phone, plus word lists by category.
+- [Imposter game on one phone](https://playofflimits.com/imposter-game/one-phone): pass-and-play imposter on a single phone, with scores.
 - [Games like Jackbox](https://playofflimits.com/games-like-jackbox): free browser bluffing, word and phone-voting games compared with Jackbox Party Packs.
 - [Kahoot alternatives](https://playofflimits.com/kahoot-alternatives): free live phone games and leaderboard quizzes for parties and offices.
 - [Games like Among Us](https://playofflimits.com/games-like-among-us): Werewolf, Mafia and other impostor games for in person or video calls.

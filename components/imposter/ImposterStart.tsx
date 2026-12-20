@@ -9,7 +9,7 @@ import { IMPOSTER_WORD_COUNT, IMPOSTER_CATEGORIES } from "@/lib/imposterWords";
 import { imposterPid, IMP_NAME_KEY, impHostKey } from "./ids";
 
 /** Create or join an online imposter room, with a link to the
- * pass-the-phone version (Odd One Out). */
+ * pass-the-phone version. */
 export function ImposterStart() {
   const router = useRouter();
   const [name, setName] = useState("");
@@ -102,7 +102,7 @@ export function ImposterStart() {
           </div>
         </div>
         {err ? <p className="mt-4 text-sm font-bold text-rose-300">{err}</p> : null}
-        <Link href="/games/odd-one-out" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-white/80 underline-offset-4 hover:text-white hover:underline">
+        <Link href="/imposter-game/one-phone" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-white/80 underline-offset-4 hover:text-white hover:underline">
           <Smartphone className="h-4 w-4" aria-hidden /> All in one room? Play on one phone instead
         </Link>
       </div>
