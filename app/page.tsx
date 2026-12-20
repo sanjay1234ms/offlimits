@@ -196,7 +196,7 @@ export default function HomePage() {
           <SectionHeading
             eyebrow="🎲 The games"
             title="Pick a game"
-            subtitle={`All ${GAME_COUNT} games, free to play right now. Tap one and pass the phone.`}
+            subtitle={`All ${GAME_COUNT} games, free to play right now. Swipe a row or use the arrows, then tap one and pass the phone.`}
           />
           <div className="mt-5">
             <GameCatalog />

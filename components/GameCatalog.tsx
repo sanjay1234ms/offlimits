@@ -1,74 +1,78 @@
-"use client";
-
-import { useState } from "react";
-import { CATALOG, type CatalogVibe } from "@/data/catalog";
+import { CATALOG, type CatalogGame } from "@/data/catalog";
 import { CatalogCard } from "./CatalogCard";
-import { Reveal } from "./Reveal";
+import { GameRow, GameRowItem } from "./GameRow";
 
-const GAMES = CATALOG.filter((game) => !game.adult);
-
-const VIBES: { id: CatalogVibe | "All"; label: string }[] = [
-  { id: "All", label: "✨ All" },
-  { id: "Icebreaker", label: "🧊 Icebreakers" },
-  { id: "Funny", label: "😂 Funny" },
-  { id: "Competitive", label: "🏆 Competitive" },
-  { id: "Revealing", label: "🤫 Revealing" },
-  { id: "Quick fire", label: "⚡ Quick fire" },
+/** Homepage game rows. Each game sits in exactly one row so the page stays
+ * short; 18+ content is hidden here (it lives behind the age gate). */
+const ROWS: { title: string; slugs: string[] }[] = [
+  {
+    title: "Talk and confess",
+    slugs: [
+      "would_you_rather",
+      "never_have_i_ever",
+      "most_likely_to",
+      "this_or_that",
+      "truth_or_dare",
+      "how-well-do-you-know-me",
+      "most-likely-to-vote",
+    ],
+  },
+  {
+    title: "Loud and competitive",
+    slugs: [
+      "trivia",
+      "charades",
+      "odd-one-out",
+      "fake-news-factory",
+      "buzzkill",
+      "fast-5",
+      "miss-a-beat",
+      "say-it-backwards",
+      "werewolf",
+      "pirate-barrel",
+      "rock-paper-scissors",
+    ],
+  },
+  {
+    title: "Couples, showers, holidays",
+    slugs: [
+      "pass-the-present",
+      "pass-the-turkey",
+      "couples-quiz",
+      "couples-truth-or-dare",
+      "bride-truth-or-dare",
+      "how-well-do-you-know-the-bride",
+      "he-said-she-said",
+      "bridal-shower-bingo",
+      "baby-prediction-pool",
+      "price-is-right-baby",
+    ],
+  },
 ];
 
-/** The homepage catalog grid with quick vibe filters. 18+ content is hidden
- * here, it lives behind the age gate on the /games selection screen. Every
- * card is in the server-rendered HTML (the default filter is "All"). */
+const BY_SLUG = new Map(CATALOG.filter((g) => !g.adult).map((g) => [g.slug, g]));
+const PLACED = new Set(ROWS.flatMap((r) => r.slugs));
+// Any game added to the catalog later still shows up, in the first row.
+const LEFTOVER = CATALOG.filter((g) => !g.adult && !PLACED.has(g.slug));
+
 export function GameCatalog() {
-  const [vibe, setVibe] = useState<CatalogVibe | "All">("All");
-  const [touched, setTouched] = useState(false);
-
-  const games =
-    vibe === "All" ? GAMES : GAMES.filter((g) => g.vibes.includes(vibe));
-
   return (
     <div>
-      <div
-        role="group"
-        aria-label="Filter games by vibe"
-        className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-4 no-scrollbar sm:mx-0 sm:flex-wrap sm:px-0"
-      >
-        {VIBES.map((v) => (
-          <button
-            key={v.id}
-            type="button"
-            aria-pressed={vibe === v.id}
-            onClick={() => {
-              setVibe(v.id);
-              setTouched(true);
-            }}
-            className="filter-chip shrink-0"
-          >
-            {v.label}
-          </button>
-        ))}
-      </div>
-
-      <div
-        key={vibe}
-        className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
-      >
-        {games.map((game, i) =>
-          touched ? (
-            <div
-              key={game.slug}
-              className="h-full animate-pop-in [animation-fill-mode:both]"
-              style={{ animationDelay: `${i * 45}ms` }}
-            >
-              <CatalogCard game={game} />
-            </div>
-          ) : (
-            <Reveal key={game.slug} delay={(i % 3) * 90} className="h-full">
-              <CatalogCard game={game} />
-            </Reveal>
-          ),
-        )}
-      </div>
+      {ROWS.map((row, i) => {
+        const games = [
+          ...row.slugs.map((s) => BY_SLUG.get(s)).filter(Boolean),
+          ...(i === 0 ? LEFTOVER : []),
+        ] as CatalogGame[];
+        return (
+          <GameRow key={row.title} title={row.title} count={`${games.length} games`}>
+            {games.map((game) => (
+              <GameRowItem key={game.slug}>
+                <CatalogCard game={game} />
+              </GameRowItem>
+            ))}
+          </GameRow>
+        );
+      })}
     </div>
   );
 }

@@ -143,12 +143,12 @@ export function RandomPickers() {
           </div>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="-mx-4 mt-8 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-3 no-scrollbar sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
           {PICKERS.map((picker) => (
             <Link
               key={picker.title}
               href={picker.href}
-              className="group flex items-center gap-4 rounded-2xl border-[3px] border-[#1a1325] bg-white p-4 shadow-[5px_5px_0_#1a1325] transition-all duration-150 ease-out hover:-translate-y-0.5 hover:shadow-[7px_7px_0_#1a1325] active:translate-x-[3px] active:translate-y-[3px] active:shadow-[2px_2px_0_#1a1325]"
+              className="group flex w-[80%] shrink-0 snap-start items-center gap-4 rounded-2xl border-[3px] border-[#1a1325] bg-white p-4 sm:w-auto shadow-[5px_5px_0_#1a1325] transition-all duration-150 ease-out hover:-translate-y-0.5 hover:shadow-[7px_7px_0_#1a1325] active:translate-x-[3px] active:translate-y-[3px] active:shadow-[2px_2px_0_#1a1325]"
             >
               <span
                 className={`grid h-12 w-12 shrink-0 place-items-center rounded-full border-[3px] border-[#1a1325] transition-transform duration-200 group-hover:rotate-[-10deg] group-hover:scale-110 ${picker.bubble}`}

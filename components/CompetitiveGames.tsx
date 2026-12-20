@@ -2,6 +2,7 @@ import { Trophy } from "lucide-react";
 import { CATALOG } from "@/data/catalog";
 import { COMPETITIVE_TAGLINE } from "@/data/competitive";
 import { CatalogCard } from "./CatalogCard";
+import { GameRow, GameRowItem } from "./GameRow";
 
 /** Homepage "Competitive Games" section, scored games with a podium finish. */
 export function CompetitiveGames() {
@@ -26,14 +27,14 @@ export function CompetitiveGames() {
         </p>
       </div>
 
-      <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {games.map((game) => (
-          <CatalogCard
-            key={game.slug}
-            game={game}
-            ctaLabel="Keep score"
-          />
-        ))}
+      <div className="mt-3">
+        <GameRow title="Scored games" count={`${games.length} games`}>
+          {games.map((game) => (
+            <GameRowItem key={game.slug}>
+              <CatalogCard game={game} ctaLabel="Keep score" />
+            </GameRowItem>
+          ))}
+        </GameRow>
       </div>
     </section>
   );

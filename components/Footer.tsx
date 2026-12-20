@@ -62,6 +62,10 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
       { label: "Baby Shower Games", href: "/baby-shower-games" },
       { label: "Bridal Shower Games", href: "/bridal-shower-games" },
       { label: "Valentine's Day Games", href: "/valentines-day-games" },
+      { label: "Valentine's Party Games", href: "/valentines-party-games" },
+      { label: "Valentine's Games for Adults", href: "/valentines-day-games-for-adults" },
+      { label: "Super Bowl Party Games", href: "/super-bowl-party-games" },
+      { label: "Super Bowl Squares", href: "/super-bowl-squares" },
       { label: "Thanksgiving Games", href: "/thanksgiving-games" },
       { label: "New Year's Eve Games", href: "/new-years-eve-party-games" },
       { label: "Secret Santa Generator", href: "/secret-santa" },
@@ -109,6 +113,18 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
       },
       { label: "18+ Party Games", href: "/18-plus-party-games" },
       { label: "Party Pass & 18+ Access", href: "/host#party-pass" },
+    ],
+  },
+  {
+    title: "Free Alternatives",
+    links: [
+      { label: "Games Like Jackbox", href: "/games-like-jackbox" },
+      { label: "Kahoot Alternatives", href: "/kahoot-alternatives" },
+      { label: "Imposter Game Online", href: "/imposter-game" },
+      { label: "Imposter on One Phone", href: "/games/odd-one-out" },
+      { label: "Games Like Among Us", href: "/games-like-among-us" },
+      { label: "Games Like Codenames", href: "/games-like-codenames" },
+      { label: "Games Like Mafia", href: "/werewolf-game" },
     ],
   },
   {
@@ -181,7 +197,7 @@ export function Footer() {
         </div>
 
         {/* 5-column directory */}
-        <div className="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-7">
           {COLUMNS.map((col) => (
             <div key={col.title}>
               <h3 className="mb-4 text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-slate-200">

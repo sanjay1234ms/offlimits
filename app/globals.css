@@ -879,3 +879,12 @@ body {
 .theme-fading * {
   transition: background-color 0.45s ease, color 0.45s ease, box-shadow 0.45s ease, border-color 0.45s ease !important;
 }
+
+/* Super Bowl squares: print only the board. */
+@media print {
+  body:has(.squares-print) * { visibility: hidden; }
+  body:has(.squares-print) .squares-print,
+  body:has(.squares-print) .squares-print * { visibility: visible; }
+  body:has(.squares-print) .squares-print { position: absolute; inset: 0 auto auto 0; width: 100%; border: 0; background: #fff; color: #000; }
+  body:has(.squares-print) .squares-print input { color: #000; }
+}
