@@ -1079,7 +1079,7 @@ export const GAME_GUIDES: Record<string, GameGuide> = {
       },
       {
         q: "The 18+ pack will not unlock.",
-        a: "It is gated by the age confirmation and the three-card preview. Confirm you are 18+, then enter the code or buy the 24-Hour Party Pass.",
+        a: "It is gated by the age confirmation and the ten-card free preview. Confirm you are 18+, then enter the code or buy the 24-Hour Party Pass.",
       },
       {
         q: "The card's TRUTH or DARE badge is missing.",
@@ -1150,7 +1150,7 @@ export const GAME_GUIDES: Record<string, GameGuide> = {
         a: "Deck weighting for the headcount, not a player list.",
       },
       {
-        q: "18+ stopped at card three.",
+        q: "18+ stopped at card ten.",
         a: "Free preview. Unlock with the code or the 24-Hour Party Pass.",
       },
       {
