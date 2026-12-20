@@ -445,14 +445,14 @@ export function KeywordPageView({ page, tool }: { page: Page; tool?: React.React
       ) : null}
 
       {page.guide ? (
-        <section className="mx-auto max-w-2xl px-4 py-6 sm:px-6">
+        <section id={slugify(page.guide.heading)} className="mx-auto max-w-2xl scroll-mt-24 px-4 py-6 sm:px-6">
           <SectionHeading title={page.guide.heading} />
           {page.guide.intro ? (
             <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">{page.guide.intro}</p>
           ) : null}
           <div className="mt-4 flex flex-col gap-5">
             {page.guide.blocks.map((b) => (
-              <div key={b.title}>
+              <div key={b.title} id={slugify(b.title)} className="scroll-mt-24">
                 <h3 className="text-base font-extrabold text-foreground sm:text-lg">{b.title}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted sm:text-base">{b.body}</p>
               </div>

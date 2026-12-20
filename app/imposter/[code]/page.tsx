@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ImposterRoom } from "@/components/imposter/ImposterRoom";
+import { MoreGames } from "@/components/imposter/MoreGames";
 
 export const metadata: Metadata = {
   title: { absolute: "Join my imposter game | OffLimits" },
@@ -20,6 +21,7 @@ export default function ImposterRoomRoute({ params }: { params: { code: string }
             How to play the imposter game
           </Link>
         </p>
+        <MoreGames />
       </div>
     </div>
   );
