@@ -20,7 +20,7 @@ export function ImposterModes() {
         <span className="mt-1 block text-sm font-semibold text-slate-800">Free room with a code. Works on video calls too.</span>
       </a>
       <Link
-        href="/games/odd-one-out"
+        href="/imposter-game/one-phone"
         className="group rounded-3xl border-2 border-border-strong bg-card p-3.5 sm:p-4 text-foreground hover:border-accent"
       >
         <span className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.15em] text-muted">

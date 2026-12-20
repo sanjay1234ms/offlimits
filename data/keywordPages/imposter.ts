@@ -1,7 +1,7 @@
 import type { KeywordPage } from "./types";
 
 /** "imposter game" pillar (100K-1M US searches/mo, Dec 2026 Keyword
- * Planner). The playable version is Odd One Out at /games/odd-one-out. */
+ * Planner). Online rooms at /imposter/<code>; pass-and-play at /imposter-game/one-phone. */
 export const IMPOSTER_PAGES: KeywordPage[] = [
   {
     path: "/imposter-game",
@@ -24,16 +24,16 @@ export const IMPOSTER_PAGES: KeywordPage[] = [
         { name: "Time", cells: ["5 to 10 minutes a round", "Most groups play 5 to 10 rounds", "Rounds are short, so people can join late"] },
         { name: "What you need", cells: ["One phone", "Pass it around to see your role", "No app, no sign-up"] },
         { name: "Play online", href: "#play-online", cells: ["Free", "Everyone joins a room on their own phone", "Timers, votes and scores built in"] },
-        { name: "One phone", href: "/games/odd-one-out", cells: ["Free", "Odd One Out deals the roles as you pass it", "Best when you're all in one room"] },
+        { name: "One phone", href: "/imposter-game/one-phone", cells: ["Free", "Pass one phone, each player peeks at their card", "Best when you're all in one room"] },
       ],
     },
     sizeGuide: {
       heading: "How many imposters?",
       rows: [
-        { size: "3-5 players", pick: "1 imposter", href: "/games/odd-one-out", why: "One clue round is enough. Vote fast." },
-        { size: "6-9 players", pick: "1 imposter", href: "/games/odd-one-out", why: "Two clue rounds give the group enough to go on." },
-        { size: "10-15 players", pick: "2 imposters", href: "/games/odd-one-out", why: "Two imposters who don't know each other keep it tense." },
-        { size: "16-30 players", pick: "2-3 imposters", href: "/games/odd-one-out", why: "Split into two circles or keep clues to one word." },
+        { size: "3-5 players", pick: "1 imposter", href: "#play-online", why: "One clue round is enough. Vote fast." },
+        { size: "6-9 players", pick: "1 imposter", href: "#play-online", why: "Two clue rounds give the group enough to go on." },
+        { size: "10-15 players", pick: "2 imposters", href: "#play-online", why: "Two imposters who don't know each other keep it tense." },
+        { size: "16-30 players", pick: "2-3 imposters", href: "#play-online", why: "Split into two circles or keep clues to one word." },
       ],
     },
     sections: [
@@ -69,7 +69,7 @@ export const IMPOSTER_PAGES: KeywordPage[] = [
       },
     ],
     howTo: [
-      "Online: create a room above and share the code. Everyone joins on their own phone. In one room with one phone: open Odd One Out instead.",
+      "Online: create a room above and share the code. Everyone joins on their own phone. All in one room with one phone: use pass-one-phone mode instead.",
       "Each player checks their card in private: the secret word, or that they're the imposter (with a category hint if the host turned it on).",
       "Go around the circle. Each player gives one clue that proves they know the word without giving it away.",
       "After one or two clue rounds, everyone votes on who they think the imposter is.",
@@ -86,7 +86,7 @@ export const IMPOSTER_PAGES: KeywordPage[] = [
         { title: "How to play imposter online, step by step", body: "1. Create a room above and share the code or invite link. 2. Wait for at least 3 players, pick the settings, and deal. 3. Tap to see your card in private: the word, or that you're the imposter. 4. Take turns typing one clue that proves you know the word without giving it away. 5. Vote for the imposter. 6. If they're caught, they get one guess at the word. Then the host deals the next round with a new word." },
         { title: "Perfect for remote game nights", body: "Online multiplayer imposter is built for when your friends aren't in the same room: friends in different cities, family across time zones, a quick warm-up on a work call, or a long-distance double date. Clues are typed on each phone, so it works on a video call, in a group chat, or with cameras off." },
         { title: "Imposter online multiplayer vs Among Us", body: "If you're looking for games like Among Us that work in your browser, imposter online multiplayer is the closest match. It has the same find-the-impostor loop, without the tasks, maps or sabotage: just clues, votes and accusations between real people. And there's nothing to install, which makes it easy to start a game in seconds." },
-        { title: "Multiplayer online mode vs pass-the-phone mode", body: "Both play the same game. Pass-the-phone (Odd One Out) is best when everyone is on one couch: one device, cards checked in turn, and the clues and vote said out loud. Online rooms give everyone their own screen and handle turn order, timers, votes and scores for you. Use online rooms when even one player is somewhere else." },
+        { title: "Multiplayer online mode vs pass-the-phone mode", body: "Both play the same game. Pass-the-phone mode is best when everyone is on one couch: one device, cards checked in turn, and the clues and vote said out loud. Online rooms give everyone their own screen and handle turn order, timers, votes and scores for you. Use online rooms when even one player is somewhere else." },
         { title: "Imposter game tips: if you're the imposter", body: "Go late if you can and listen. Give a clue that fits most of what you've heard but commits to nothing, like a feeling or a place. Never stay silent: a missing clue is basically a confession. If you get voted out, you still win by guessing the word, and the category hint helps." },
         { title: "Imposter game tips: if you know the word", body: "Your clue has to be specific enough that the others trust you, but vague enough that the imposter can't work out the word from it. One-word clues about a side detail work best. Watch for clues that are suspiciously generic, or that copy someone else's clue a little too closely." },
       ],
@@ -110,10 +110,10 @@ export const IMPOSTER_PAGES: KeywordPage[] = [
       { q: "Is this just Among Us?", a: "No, but the social deduction core is the same. Among Us has tasks, maps and sabotage; the imposter word game is pure clues and votes: everyone gets the same secret word except the imposter, who has to bluff a clue. See our games like Among Us guide for more." },
       { q: "Does it work on my phone?", a: "Yes. The game is mobile-first and works in iPhone Safari, Android Chrome and any modern browser, so it's easy to play one-handed during a call or a group chat." },
       { q: "What are good imposter game words?", a: "Easy, concrete words for first rounds (pizza, beach, airport), then categories like food, places, jobs and movies, and abstract words like nostalgia or karma for experienced groups. The online rooms pick from 300 words in 12 categories." },
-      { q: "Is the imposter game the same as Odd One Out?", a: "Yes. Odd One Out is our pass-the-phone version of the imposter game. Werewolf, Mafia and Among Us use the same hidden-role idea with different settings." },
+      { q: "Can you play the imposter game on one phone?", a: "Yes. Pass-one-phone mode deals the cards as you hand the phone round: each player peeks at the word, or sees they're the imposter, then hides it. Clues and the vote happen out loud, and the phone keeps score." },
     ],
     play: { href: "#play-online", label: "Play online with friends" },
-    related: ["/games/odd-one-out", "/games-like-among-us", "/games-like-codenames", "/werewolf-game", "/mafia-game", "/games-like-jackbox", "/party-games-for-large-groups", "/zoom-games"],
+    related: ["/games-like-among-us", "/games-like-codenames", "/werewolf-game", "/mafia-game", "/games-like-jackbox", "/party-games-for-large-groups", "/zoom-games"],
     group: "games",
   },
 ];

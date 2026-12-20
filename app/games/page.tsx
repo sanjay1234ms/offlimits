@@ -33,7 +33,7 @@ const GROUPS: {
     heading: "Pass-the-phone question games",
     blurb:
       "One phone, one question at a time, and the whole room answers. These are the quickest games to start: no teams, no scores, just filters for who is playing and how spicy it should get.",
-    links: CLEAN.filter((g) => !g.engine && !g.occasion && !g.bluff).map((g) => ({
+    links: CLEAN.filter((g) => !g.engine && !g.occasion && !g.bluff && !g.daily).map((g) => ({
       href: g.href,
       label: g.title,
       blurb: g.blurb,
@@ -64,6 +64,11 @@ const GROUPS: {
       label: `${g.title} (${g.occasion})`,
       blurb: g.blurb,
     })),
+  },
+  {
+    heading: "Daily puzzles",
+    blurb: "One new puzzle a day for each: a five-letter code, a map pin drop and a numbers guess. Keep your streak going.",
+    links: CLEAN.filter((g) => g.daily).map((g) => ({ href: g.href, label: g.title, blurb: g.blurb })),
   },
   {
     heading: "Wheels and random pickers",

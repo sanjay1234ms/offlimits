@@ -27,7 +27,7 @@ export function HomeImposter() {
           <ArrowRight className="hidden h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 sm:block" aria-hidden />
         </Link>
         <Link
-          href="/games/odd-one-out"
+          href="/imposter-game/one-phone"
           onClick={() => track("home_imposter", { mode: "one_phone" })}
           className="group flex items-center justify-center gap-1.5 rounded-2xl bg-white/15 px-2 py-3 text-center text-sm font-black text-white hover:bg-white/25"
         >
