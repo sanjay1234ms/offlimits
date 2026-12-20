@@ -132,7 +132,16 @@ function LockedRest({ count, free, href }: { count: number; free: number; href: 
   );
 }
 
-export function KeywordPageView({ page, tool }: { page: Page; tool?: React.ReactNode }) {
+export function KeywordPageView({
+  page,
+  tool,
+  heroCta,
+}: {
+  page: Page;
+  tool?: React.ReactNode;
+  /** Shown right under the title in place of the play button, e.g. a choice of ways to play. */
+  heroCta?: React.ReactNode;
+}) {
   const n = itemCount(page);
   const sections: ShownSection[] = page.adult ? previewSections(page) : page.sections;
   const lockedHref = page.play?.href ?? "/play?category=18-plus&vibe=wild";
@@ -178,6 +187,7 @@ export function KeywordPageView({ page, tool }: { page: Page; tool?: React.React
         ]}
       />
       <PageHero title={page.h1} eyebrow={page.eyebrow} emojis={page.emojis} width="max-w-2xl">
+        {heroCta}
         {freeTop.length ? null : (
           <p className="mt-4 text-pretty text-base text-muted sm:text-lg">{fillN(page.intro, page)}</p>
         )}
@@ -192,7 +202,7 @@ export function KeywordPageView({ page, tool }: { page: Page; tool?: React.React
             <AdultPriceNote />
           </div>
         ) : null}
-        {PlayButton && !freeTop.length ? <div className="mt-6 flex flex-col gap-3 pb-4 sm:flex-row">{PlayButton}</div> : null}
+        {PlayButton && !freeTop.length && !heroCta ? <div className="mt-6 flex flex-col gap-3 pb-4 sm:flex-row">{PlayButton}</div> : null}
       </PageHero>
 
       {tool}
