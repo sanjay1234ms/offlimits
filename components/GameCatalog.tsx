@@ -20,9 +20,9 @@ const ROWS: { title: string; slugs: string[] }[] = [
   {
     title: "Loud and competitive",
     slugs: [
+      "odd-one-out",
       "trivia",
       "charades",
-      "odd-one-out",
       "fake-news-factory",
       "buzzkill",
       "fast-5",
