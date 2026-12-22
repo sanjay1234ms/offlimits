@@ -88,7 +88,8 @@ export async function POST(request: Request) {
   try {
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
-      payment_method_types: ["card"],
+      // No payment_method_types: Stripe shows each buyer the methods turned
+      // on in the Dashboard (cards, Apple/Google Pay, UPI for India, ...).
       line_items: [
         {
           quantity: 1,
