@@ -49,11 +49,19 @@ function SuccessInner() {
 
     (async () => {
       try {
-        const res = await fetch("/api/verify-pass", {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({ sessionId, deviceId: getDeviceId() }),
-        });
+        // UPI and other real-time methods can still be confirming when the
+        // buyer lands here (402), so keep checking for about a minute.
+        let res: Response | null = null;
+        for (let attempt = 0; attempt < 20; attempt++) {
+          res = await fetch("/api/verify-pass", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ sessionId, deviceId: getDeviceId() }),
+          });
+          if (res.status !== 402) break;
+          await new Promise((r) => setTimeout(r, 3000));
+        }
+        if (!res) throw new Error("no response");
         const data = (await res.json()) as {
           error?: string;
           code?: string;
