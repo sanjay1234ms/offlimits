@@ -162,7 +162,7 @@ export function KeywordPageView({
   ) : null;
 
   return (
-    <div className="min-h-dvh bg-background pb-24">
+    <div className="min-h-dvh bg-background pb-24" lang={page.lang}>
       <JsonLd
         data={[
           itemListJsonLd({ name: page.h1, path: page.path, items: allItems.map(itemText) }),

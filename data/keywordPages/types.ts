@@ -63,6 +63,8 @@ export interface KeywordPage {
     intro?: string;
     blocks: { title: string; body: string }[];
   };
+  /** BCP-47 language of the page content when not English, e.g. "hi". */
+  lang?: string;
   /** "Updated" date shown on answer-style pages, ISO yyyy-mm-dd. */
   updated?: string;
 }
