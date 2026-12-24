@@ -131,8 +131,8 @@ export const GAME_PAGES: KeywordPage[] = [
       { q: "What are good Pictionary words?", a: "Concrete objects for easy rounds, scenes like \"traffic jam\" for medium, and abstract ideas like \"jet lag\" for hard. Pick the level to match your group." },
       { q: "Can you write letters in Pictionary?", a: "No. Drawings only: no letters, numbers or symbols that spell out the word." },
     ],
-    play: { href: "/pickers/word", label: "Get a random word to draw" },
-    related: ["/questions/charades-ideas", "/questions/christmas-charades-ideas", "/pickers/word", "/party-games-for-large-groups"],
+    play: { href: "/random-word-generator", label: "Get a random word to draw" },
+    related: ["/questions/charades-ideas", "/questions/christmas-charades-ideas", "/random-word-generator", "/party-games-for-large-groups"],
     group: "games",
   },
   {

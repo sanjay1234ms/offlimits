@@ -16,7 +16,7 @@ export const CORE_GAME_PAGES: CoreGamePage[] = [
   {
     slug: "would-you-rather",
     game: "would_you_rather",
-    title: "Would You Rather Questions: Free Online Game",
+    title: "Would You Rather Generator: Random Questions, Free Game",
     description:
       "Hundreds of funny, hard and clean Would You Rather questions. Play free on any phone, no signup or download. Pick a question, pass the phone, argue it out.",
     h1: "Would You Rather Questions",
@@ -26,7 +26,7 @@ export const CORE_GAME_PAGES: CoreGamePage[] = [
   {
     slug: "never-have-i-ever",
     game: "never_have_i_ever",
-    title: "Never Have I Ever Questions: Free Online Game",
+    title: "Never Have I Ever Generator: Random Questions, Free",
     description:
       "Play Never Have I Ever free on any phone. Clean, funny and juicy questions for friends, couples and parties. No app, no signup, just pass the phone around.",
     h1: "Never Have I Ever Questions",
@@ -36,7 +36,7 @@ export const CORE_GAME_PAGES: CoreGamePage[] = [
   {
     slug: "most-likely-to",
     game: "most_likely_to",
-    title: "Most Likely To Questions: Free Party Game",
+    title: "Most Likely To Generator: Random Questions, Free Game",
     description:
       "Funny Most Likely To questions for friends, family and office parties. Free on one phone, no download or signup. Count to three and point.",
     h1: "Most Likely To Questions",
@@ -46,7 +46,7 @@ export const CORE_GAME_PAGES: CoreGamePage[] = [
   {
     slug: "this-or-that",
     game: "this_or_that",
-    title: "This or That Questions: Free Rapid-Fire Game",
+    title: "This or That Generator: Random Questions, Free Game",
     description:
       "Quick This or That questions for icebreakers, couples, kids and classrooms. Free on any phone, no signup needed. First instinct only, no thinking allowed.",
     h1: "This or That Questions",
@@ -56,7 +56,7 @@ export const CORE_GAME_PAGES: CoreGamePage[] = [
   {
     slug: "truth-or-dare",
     game: "truth_or_dare",
-    title: "Truth or Dare Online: Free Game on One Phone",
+    title: "Truth or Dare Generator: Random Truths & Dares, Free",
     description:
       "Play truth or dare online free: the phone deals truths and dares for friends, teens and family, with spicier 18+ packs for adults. No app, no signup.",
     h1: "Truth or Dare Online",

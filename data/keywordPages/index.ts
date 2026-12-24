@@ -12,6 +12,7 @@ import { MOST_LIKELY_PILLAR_PAGE } from "./mostLikelyPillar";
 import { NEVER_HAVE_I_EVER_PILLAR_PAGE } from "./neverHaveIEverPillar";
 import { NEW_YEAR_PAGES } from "./newYear";
 import { QUESTION_PAGES } from "./questions";
+import { REGIONAL_PAGES } from "./regional";
 import { SEASONAL_PAGES } from "./seasonal";
 import { SECRET_SANTA_PAGES } from "./secretSanta";
 import { TRIVIA_PAGES } from "./trivia";
@@ -41,6 +42,7 @@ export const KEYWORD_PAGES: KeywordPage[] = [
   ...SECRET_SANTA_PAGES,
   ...VIRTUAL_PAGES,
   ...NEW_YEAR_PAGES,
+  ...REGIONAL_PAGES,
 ];
 
 export function keywordPageByPath(path: string): KeywordPage | undefined {

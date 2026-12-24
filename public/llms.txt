@@ -101,6 +101,9 @@ Key facts:
 
 - [All question lists](https://playofflimits.com/questions): ready-to-read lists of Would You Rather, Never Have I Ever, Truth or Dare, Most Likely To and This or That questions, including versions for kids, couples and work.
 - [Truth or Dare questions](https://playofflimits.com/questions/truth-or-dare-questions): 190 truth or dare questions sorted into funny, embarrassing, deep, for adults (not explicit), dares you can do anywhere, and truth or dare over text.
+- [Truth or Dare questions in Hindi](https://playofflimits.com/questions/truth-or-dare-questions-in-hindi): truth or dare सवाल और डेयर हिंदी में: funny, friends, couples, deep, dares over chat.
+- [Truth or Dare questions in Bengali](https://playofflimits.com/questions/truth-or-dare-questions-in-bengali): ট্রুথ অর ডেয়ার প্রশ্ন বাংলায়, including an 18+ romantic (not explicit) section.
+- [Pertanyaan Truth or Dare (Indonesian)](https://playofflimits.com/questions/pertanyaan-truth-or-dare): pertanyaan truth or dare lucu, untuk teman, pacar, plus dare lewat chat.
 - [Most Likely To questions](https://playofflimits.com/questions/most-likely-to-questions): 160 "who's most likely to" questions sorted into funny, friends, parties, juicy (clean), deep, couples, work and family.
 - [Never Have I Ever questions](https://playofflimits.com/questions/never-have-i-ever-questions): 142 never have I ever questions sorted into funny, friends, parties, embarrassing, juicy (clean), couples, teens and work.
 - [Christmas Most Likely To questions](https://playofflimits.com/questions/christmas-most-likely-to-questions): 95 clean Christmas most likely to questions for family, kids, dinner, office parties, couples and movie fans.
@@ -113,7 +116,7 @@ Key facts:
 
 - [Spin the Wheel](https://playofflimits.com/wheel): custom decision wheel.
 - [Secret Santa generator](https://playofflimits.com/secret-santa): draw names for a gift exchange.
-- [Random team picker](https://playofflimits.com/pickers/teams)
+- [Random team picker](https://playofflimits.com/team-generator)
 
 ## Ready-made wheels
 
@@ -135,7 +138,7 @@ Each opens a spin-the-wheel loaded with options; users can edit the slices.
 - [What to Do When You're Bored](https://playofflimits.com/wheel/what-to-do-when-bored)
 - [Christmas Movie Wheel](https://playofflimits.com/wheel/christmas-movie-wheel)
 - [What to Draw Wheel](https://playofflimits.com/wheel/what-to-draw)
-- [Random name picker](https://playofflimits.com/pickers/name)
+- [Random name picker](https://playofflimits.com/name-picker)
 
 ## Optional
 

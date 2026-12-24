@@ -41,8 +41,11 @@ function labelFor(path: string): string {
   return last.replace(/-/g, " ").replace(/^\w/, (c) => c.toUpperCase());
 }
 
+const NON_WORD = new RegExp("[^\\p{L}\\p{M}\\p{N}]+", "gu");
+
 function slugify(text: string): string {
-  return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  // Unicode-safe so Hindi/Bengali headings still get an id.
+  return text.toLowerCase().replace(NON_WORD, "-").replace(/^-|-$/g, "");
 }
 
 function crumbs(page: Page) {
@@ -162,7 +165,7 @@ export function KeywordPageView({
   ) : null;
 
   return (
-    <div className="min-h-dvh bg-background pb-24">
+    <div className="min-h-dvh bg-background pb-24" lang={page.lang}>
       <JsonLd
         data={[
           itemListJsonLd({ name: page.h1, path: page.path, items: allItems.map(itemText) }),

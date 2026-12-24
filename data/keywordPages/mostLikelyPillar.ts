@@ -4,9 +4,9 @@ import type { KeywordPage } from "./types";
  * out to the funny, friends, couples, family, teens, work and dirty lists. */
 export const MOST_LIKELY_PILLAR_PAGE: KeywordPage = {
   path: "/questions/most-likely-to-questions",
-  title: "{n} Most Likely To Questions (Funny, Juicy & Clean)",
+  title: "{n} Who's Most Likely To Questions (Funny, Juicy & Clean)",
   description:
-    "{n} most likely to questions for friends, parties, couples, work and family: funny, juicy, deep and clean, sorted by group. Read the list or play free on one phone.",
+    "{n} who's most likely to questions for friends, parties, couples, work and family: funny, juicy, deep and clean, sorted by group. Read the list or play free on one phone.",
   h1: "Most Likely To Questions",
   eyebrow: "👉 The big list",
   emojis: ["👉", "😂", "🎉"],

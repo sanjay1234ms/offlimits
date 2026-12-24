@@ -5,7 +5,7 @@ import { SecretSantaDraw } from "@/components/SecretSantaDraw";
 import { shareMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/PageHero";
 import { JsonLd } from "@/components/JsonLd";
-import { breadcrumbJsonLd } from "@/lib/site";
+import { breadcrumbJsonLd, faqJsonLd, webApplicationJsonLd } from "@/lib/site";
 
 const TITLE = "Secret Santa Generator: Free Name Draw";
 const DESCRIPTION =
@@ -79,15 +79,21 @@ const MORE_TOOLS = [
   { href: "/secret-santa/gift-ideas", label: "Secret Santa gift ideas", emoji: "💡" },
   { href: "/white-elephant/rules", label: "White Elephant rules", emoji: "📜" },
   { href: "/office-party-games", label: "Office party games", emoji: "💼" },
-  { href: "/pickers/name", label: "Random name picker", emoji: "🎯" },
-  { href: "/pickers/teams", label: "Team generator", emoji: "👥" },
+  { href: "/name-picker", label: "Random name picker", emoji: "🎯" },
+  { href: "/team-generator", label: "Team generator", emoji: "👥" },
   { href: "/wheel", label: "Spin the wheel", emoji: "🎡" },
 ];
 
 export default function SecretSantaPage() {
   return (
     <div className="min-h-dvh bg-background pb-24">
-      <JsonLd data={breadcrumbJsonLd([{ name: "Secret Santa Generator", path: "/secret-santa" }])} />
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([{ name: "Secret Santa Generator", path: "/secret-santa" }]),
+          webApplicationJsonLd({ name: "Secret Santa Generator", description: DESCRIPTION, path: "/secret-santa", category: "UtilitiesApplication" }),
+          faqJsonLd(FAQ),
+        ]}
+      />
       <PageHero
         title="Secret Santa Generator"
         eyebrow="🎁 Gift swap"
