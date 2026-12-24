@@ -1,3 +1,5 @@
+import { GameDeepDive } from "@/components/GameDeepDive";
+import { GAME_DEEP_DIVES } from "@/data/gameDeepDives";
 import type { Metadata } from "next";
 import { notFound, permanentRedirect, redirect } from "next/navigation";
 import { GameRunner } from "@/components/games/GameRunner";
@@ -93,6 +95,7 @@ export default function GamePage({ params }: GamePageProps) {
           heading={core.h1}
           intro={core.intro}
           linkTabs
+          extra={GAME_DEEP_DIVES[core.slug] ? <GameDeepDive dive={GAME_DEEP_DIVES[core.slug]} /> : undefined}
         />
       </>
     );
