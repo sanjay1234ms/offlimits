@@ -41,8 +41,11 @@ function labelFor(path: string): string {
   return last.replace(/-/g, " ").replace(/^\w/, (c) => c.toUpperCase());
 }
 
+const NON_WORD = new RegExp("[^\\p{L}\\p{M}\\p{N}]+", "gu");
+
 function slugify(text: string): string {
-  return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  // Unicode-safe so Hindi/Bengali headings still get an id.
+  return text.toLowerCase().replace(NON_WORD, "-").replace(/^-|-$/g, "");
 }
 
 function crumbs(page: Page) {
