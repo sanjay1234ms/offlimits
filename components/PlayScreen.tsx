@@ -56,6 +56,8 @@ interface PlayScreenProps {
   heading?: string;
   /** Intro paragraph override shown under the heading in normal mode. */
   intro?: string;
+  /** Server-rendered long-form guide shown above the standard game guide (per-game SEO pages). */
+  extra?: React.ReactNode;
   /** When set, game tabs navigate to each game's own page instead of
    * switching in place, so the URL always matches the game on screen. */
   linkTabs?: boolean;
@@ -95,6 +97,7 @@ export function PlayScreen({
   heading,
   intro,
   linkTabs,
+  extra,
 }: PlayScreenProps) {
   const router = useRouter();
   const reqCategory = initialCategory
@@ -400,6 +403,7 @@ export function PlayScreen({
         )}
       </div>
 
+      {!showResolving && activeId === startId ? extra : null}
       {!showResolving ? <GameGuide slug={activeId} /> : null}
 
       <AgeGateModal
