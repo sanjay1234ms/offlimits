@@ -4,7 +4,8 @@ import { shareMetadata } from "@/lib/seo";
 import { PartyForm, PartyInfo } from "@/components";
 import { PageHero } from "@/components/PageHero";
 import { JsonLd } from "@/components/JsonLd";
-import { breadcrumbJsonLd } from "@/lib/site";
+import { breadcrumbJsonLd, faqJsonLd, webApplicationJsonLd } from "@/lib/site";
+import { PARTY_FAQ } from "@/components/PartyInfo";
 
 const TITLE = "Party Room: Everyone Plays on Their Own Phone";
 const DESCRIPTION =
@@ -20,7 +21,13 @@ export const metadata: Metadata = {
 export default function PartyPage() {
   return (
     <div className="min-h-dvh bg-background pb-24">
-      <JsonLd data={breadcrumbJsonLd([{ name: "Party room", path: "/party" }])} />
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([{ name: "Party room", path: "/party" }]),
+          webApplicationJsonLd({ name: "OffLimits Party Room", description: DESCRIPTION, path: "/party", category: "GameApplication" }),
+          faqJsonLd(PARTY_FAQ),
+        ]}
+      />
       <PageHero
         title="Party room"
         eyebrow="📺 Everyone on their own phone"

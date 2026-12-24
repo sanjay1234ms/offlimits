@@ -64,7 +64,7 @@ const TIPS = [
   },
 ];
 
-const FAQ = [
+export const PARTY_FAQ = [
   {
     q: "How is this different from Jackbox?",
     a: "Same shape, one shared screen, everyone plays on their phone, but there's nothing to buy or install. It runs in the browser, it's free, and it's built around talking to the people in the room rather than watching a show.",
@@ -143,7 +143,7 @@ export function PartyInfo() {
           Common questions
         </h2>
         <div className="mt-5 flex flex-col gap-3">
-          {FAQ.map((item) => (
+          {PARTY_FAQ.map((item) => (
             <details
               key={item.q}
               className="group rounded-3xl border-2 border-white/10 bg-white/[0.03] p-5 backdrop-blur [&_summary::-webkit-details-marker]:hidden"
