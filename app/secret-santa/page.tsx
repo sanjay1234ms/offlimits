@@ -79,8 +79,8 @@ const MORE_TOOLS = [
   { href: "/secret-santa/gift-ideas", label: "Secret Santa gift ideas", emoji: "💡" },
   { href: "/white-elephant/rules", label: "White Elephant rules", emoji: "📜" },
   { href: "/office-party-games", label: "Office party games", emoji: "💼" },
-  { href: "/pickers/name", label: "Random name picker", emoji: "🎯" },
-  { href: "/pickers/teams", label: "Team generator", emoji: "👥" },
+  { href: "/name-picker", label: "Random name picker", emoji: "🎯" },
+  { href: "/team-generator", label: "Team generator", emoji: "👥" },
   { href: "/wheel", label: "Spin the wheel", emoji: "🎡" },
 ];
 

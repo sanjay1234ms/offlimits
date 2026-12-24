@@ -4,7 +4,7 @@ import Link from "next/link";
 import { GameBrowser } from "@/components";
 import { CATALOG } from "@/data/catalog";
 import { COMPETITIVE_ENGINE_SLUGS } from "@/data/competitive";
-import { PICKER_META, PICKER_SLUGS } from "@/data/pickers";
+import { PICKER_META, PICKER_SLUGS, pickerPath } from "@/data/pickers";
 import { PageHero } from "@/components/PageHero";
 import { JsonLd } from "@/components/JsonLd";
 import { absoluteUrl, breadcrumbJsonLd } from "@/lib/site";
@@ -81,7 +81,7 @@ const GROUPS: {
         blurb: "Add anything, spin, and let it decide.",
       },
       ...PICKER_SLUGS.map((slug) => ({
-        href: `/pickers/${slug}`,
+        href: pickerPath(slug),
         label: PICKER_META[slug].title,
         blurb: PICKER_META[slug].blurb,
       })),

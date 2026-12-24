@@ -76,3 +76,18 @@ export const PICKER_META: Record<string, PickerMeta> = {
 };
 
 export const PICKER_SLUGS: string[] = Object.keys(PICKER_META);
+
+/** Keyword URLs the pickers are served at (rewritten to /pickers/[tool]);
+ * the old /pickers/[tool] URLs 301 here. */
+export const PICKER_PATHS: Record<string, string> = {
+  name: "/name-picker",
+  teams: "/team-generator",
+  scavenger: "/scavenger-hunt-generator",
+  raffle: "/raffle-generator",
+  word: "/random-word-generator",
+  country: "/random-country-generator",
+};
+
+export function pickerPath(tool: string): string {
+  return PICKER_PATHS[tool] ?? `/pickers/${tool}`;
+}

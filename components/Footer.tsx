@@ -31,8 +31,8 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
     title: "Wheels & Pickers",
     links: [
       { label: "Spin the Wheel", href: "/wheel" },
-      { label: "Random Name Picker", href: "/pickers/name" },
-      { label: "Team Generator / Shuffler", href: "/pickers/teams" },
+      { label: "Random Name Picker", href: "/name-picker" },
+      { label: "Team Generator / Shuffler", href: "/team-generator" },
       { label: "Hot Seat Decider", href: "/wheel/who-goes-first" },
       { label: "Decision Dice", href: "/wheel/yes-or-no" },
       { label: "Flip a Coin", href: "/wheel/heads-or-tails" },

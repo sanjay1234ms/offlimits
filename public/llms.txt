@@ -116,7 +116,7 @@ Key facts:
 
 - [Spin the Wheel](https://playofflimits.com/wheel): custom decision wheel.
 - [Secret Santa generator](https://playofflimits.com/secret-santa): draw names for a gift exchange.
-- [Random team picker](https://playofflimits.com/pickers/teams)
+- [Random team picker](https://playofflimits.com/team-generator)
 
 ## Ready-made wheels
 
@@ -138,7 +138,7 @@ Each opens a spin-the-wheel loaded with options; users can edit the slices.
 - [What to Do When You're Bored](https://playofflimits.com/wheel/what-to-do-when-bored)
 - [Christmas Movie Wheel](https://playofflimits.com/wheel/christmas-movie-wheel)
 - [What to Draw Wheel](https://playofflimits.com/wheel/what-to-draw)
-- [Random name picker](https://playofflimits.com/pickers/name)
+- [Random name picker](https://playofflimits.com/name-picker)
 
 ## Optional
 

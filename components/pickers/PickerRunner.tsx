@@ -10,7 +10,7 @@ import {
   WORD_CATEGORIES,
   type CountryEntry,
 } from "@/data/pickerData";
-import { PICKER_META, PICKER_SLUGS, type PickerMeta } from "@/data/pickers";
+import { PICKER_META, PICKER_SLUGS, pickerPath, type PickerMeta } from "@/data/pickers";
 
 function parseList(raw: string): string[] {
   return raw
@@ -477,7 +477,7 @@ export function PickerRunner({ tool }: { tool: string }) {
         {PICKER_SLUGS.filter((s) => s !== tool).map((s) => (
           <Link
             key={s}
-            href={`/pickers/${s}`}
+            href={pickerPath(s)}
             className="text-xs font-bold text-muted hover:text-foreground"
           >
             {PICKER_META[s].title}

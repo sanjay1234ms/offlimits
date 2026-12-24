@@ -313,37 +313,37 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://playofflimits.com/pickers/name</loc>
+    <loc>https://playofflimits.com/name-picker</loc>
     <lastmod>2026-10-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://playofflimits.com/pickers/teams</loc>
+    <loc>https://playofflimits.com/team-generator</loc>
     <lastmod>2026-10-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://playofflimits.com/pickers/scavenger</loc>
+    <loc>https://playofflimits.com/scavenger-hunt-generator</loc>
     <lastmod>2026-10-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://playofflimits.com/pickers/raffle</loc>
+    <loc>https://playofflimits.com/raffle-generator</loc>
     <lastmod>2026-10-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://playofflimits.com/pickers/word</loc>
+    <loc>https://playofflimits.com/random-word-generator</loc>
     <lastmod>2026-10-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://playofflimits.com/pickers/country</loc>
+    <loc>https://playofflimits.com/random-country-generator</loc>
     <lastmod>2026-10-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
